@@ -1,0 +1,414 @@
+/* Alnair Bio site stylesheet. Built from src (fonts, page styles, Tailwind utilities). */
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400 700;font-display:swap;src:url('fonts/instrument-sans-latin-wght-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url('fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+    /* Default Theme: Clinical Alabaster (Light Mode) */
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-bar: rgba(248, 250, 252, 0.80);
+      --text-primary: #0B101E;
+      --text-muted: #647084;
+      --logo-bio: #717A8C;
+      --hairline: rgba(11, 16, 30, 0.10);
+      --brand-indigo: #5B50EC;
+      --brand-cyan: #36D6D3;
+      --brand-amber: #F5A623;
+      --brand-violet: #6D55F5;
+    }
+
+    /* Dark Theme: Alnair Starlight */
+    [data-theme="dark"] {
+      --bg-primary: #070B14;
+      --bg-bar: rgba(7, 11, 20, 0.78);
+      --text-primary: #F4F7FB;
+      --text-muted: #8A96AA;
+      --logo-bio: #8E99AD;
+      --hairline: rgba(244, 247, 251, 0.11);
+      --brand-indigo: #8477FF;
+      --brand-cyan: #38D9D6;
+      --brand-amber: #F5A623;
+      --brand-violet: #977DFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-x: hidden;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Fixed Full-Viewport WebGL Canvas */
+    #nanocarrier-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Hairline Dividers */
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+    .hairline-border { border: 1px solid var(--hairline); }
+
+    .text-muted-ink { color: var(--text-muted); }
+    .text-indigo-brand { color: var(--brand-indigo); }
+
+    .top-glass {
+      background-color: var(--bg-bar);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Authentic Brand Gradients */
+    .alnair-gradient-bar {
+      background: linear-gradient(90deg, #38D9D6 0%, #56A3F5 50%, #5B5CE6 100%);
+    }
+
+    .alnair-gradient-text {
+      background: linear-gradient(95deg, var(--brand-cyan) 0%, #56A3F5 46%, var(--brand-indigo) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Authentic Transparent Alnair PNG Mark (crops bottom 'THERAPEUTICS' while keeping extended 'A' leg) */
+    .alnair-logo-raw {
+      height: 26px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      user-select: none;
+      -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 77%, 36.2% 77%, 36.2% 100%, 0% 100%);
+      clip-path: polygon(0% 0%, 100% 0%, 100% 77%, 36.2% 77%, 36.2% 100%, 0% 100%);
+      filter: url(#alnair-white-to-navy);
+      transition: filter 0.4s ease;
+    }
+
+    @media (min-width: 640px) {
+      .alnair-logo-raw {
+        height: 28px;
+      }
+    }
+
+    [data-theme="dark"] .alnair-logo-raw {
+      filter: none;
+    }
+
+    /* Policy Page Editorial Styling */
+    .policy-clause {
+      padding: 1.15rem 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Word-by-Word Scroll Scrubbing (inline so words wrap seamlessly around circular shape-outside) */
+    .scrub-word {
+      display: inline;
+      opacity: 0.18;
+      will-change: opacity;
+      transition: color 0.3s ease;
+    }
+
+    .scrub-word.accent-word {
+      color: var(--brand-violet);
+    }
+
+    /* Header Transparent PNG Wordmark (Masks bottom-right 'THERAPEUTICS' while preserving 'A' descender) */
+    .header-alnair-png {
+      height: 27px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 73.5%, 34.5% 73.5%, 34.5% 100%, 0% 100%);
+      filter: brightness(0) saturate(100%);
+      transition: filter 0.45s ease;
+    }
+
+    [data-theme="dark"] .header-alnair-png {
+      filter: none;
+    }
+
+    /* Real-time 3D-synced CSS Shape-Outside Float Spacer for Circular Text Wrapping */
+    .wrap-prose-zone {
+      position: relative;
+      display: block;
+    }
+
+    .carrier-shape-spacer {
+      float: right;
+      width: 0px;
+      height: 0px;
+      pointer-events: none;
+      shape-margin: 18px;
+    }
+
+    /* Subtle CTA underline glide */
+    .minimal-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .minimal-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transform: scaleX(0.25);
+      transform-origin: left;
+      opacity: 0.35;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .minimal-link:hover::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       04 / THE PLATFORM — LOADED PAYLOADS SELECTOR PILLS
+       Uses inline-flex so pills naturally wrap around the 3D nanocarrier float
+       ========================================================================= */
+    .payload-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0.5rem 0.55rem 0;
+      padding: 0.45rem 0.9rem;
+      border-radius: 9999px;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      vertical-align: middle;
+      transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .payload-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--pill-color);
+      transform: translateY(-1px);
+    }
+
+    .payload-pill[data-active="true"] {
+      color: var(--text-primary);
+      border-color: var(--pill-color);
+      background-color: color-mix(in srgb, var(--pill-color) 11%, transparent);
+      font-weight: 500;
+    }
+
+    .payload-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--pill-color);
+      opacity: 0.65;
+      transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .payload-pill[data-active="true"] .payload-dot {
+      opacity: 1;
+      transform: scale(1.2);
+      box-shadow: 0 0 10px var(--pill-color);
+    }
+
+    /* =========================================================================
+       05 / TRACTION — FLOATING LOGO CAROUSEL & ADAPTIVE LOGO INKS
+       ========================================================================= */
+    :root {
+      --logo-ink-primary: #14171F;
+      --logo-cri-ink: #22175B;
+      --logo-maroon: #800000;
+      --logo-polsky-mid: #800000;
+      --logo-uspto-blue: #104B73;
+      --logo-cell-blue: #007CBA;
+      --logo-gaingels-ink: #4D4D4F;
+    }
+
+    [data-theme="dark"] {
+      --logo-ink-primary: #F4F7FB;
+      --logo-cri-ink: #F4F7FB;
+      --logo-maroon: #EC4E60;
+      --logo-polsky-mid: #A81D31;
+      --logo-uspto-blue: #185F90;
+      --logo-cell-blue: #29A8EA;
+      --logo-gaingels-ink: #F4F7FB;
+    }
+
+    .traction-stage-mask {
+      position: relative;
+      width: 100%;
+      height: 295px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .traction-stage-mask {
+        height: 315px;
+      }
+    }
+
+    .traction-item {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 245px;
+      transform: translate(-50%, -50%);
+      transition:
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity, filter;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .traction-item {
+        width: 290px;
+      }
+    }
+
+    .traction-float-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      animation: tractionFloat 6s ease-in-out infinite;
+    }
+
+    .traction-item:nth-child(even) .traction-float-inner {
+      animation-delay: -3s;
+    }
+
+    @keyframes tractionFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .traction-logo-box {
+      height: 106px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.5rem;
+    }
+
+    .traction-raw-img {
+      max-height: 86px;
+      max-width: 235px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: filter 0.45s ease;
+    }
+
+    .traction-raw-img.logo-square {
+      max-height: 100px;
+    }
+
+    /* Dark-Mode Visibility Adaptation for Transparent Raster Files */
+    [data-theme="dark"] .traction-raw-img[data-dark-filter="invert-mono"] {
+      filter: invert(1) brightness(1.06);
+      mix-blend-mode: screen;
+    }
+
+    [data-theme="dark"] .traction-raw-img[data-dark-filter="cell-bright"] {
+      filter: brightness(1.32) saturate(1.08);
+    }
+
+    [data-theme="dark"] .traction-raw-img[data-dark-filter="uchicago-lift"] {
+      filter: url(#uchicago-maroon-lift);
+    }
+
+    [data-theme="dark"] .traction-raw-img[data-dark-filter="dark-ink-lift"]:not([data-canvas-adapted="true"]) {
+      filter: url(#dark-ink-to-white);
+    }
+
+    .traction-exact-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .traction-subscript {
+      margin-top: 1.25rem;
+      max-width: 245px;
+      font-size: 0.78rem;
+      line-height: 1.42;
+      letter-spacing: -0.005em;
+      color: var(--text-muted);
+      transition: color 0.45s ease, opacity 0.45s ease;
+    }
+
+    .traction-item[data-active="true"] .traction-subscript {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .traction-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: var(--text-muted);
+      opacity: 0.25;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .traction-dot[data-active="true"] {
+      width: 20px;
+      background-color: var(--brand-indigo);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scrub-word { opacity: 1 !important; }
+      .traction-float-inner { animation: none !important; }
+    }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found | Alnair Bio</title>
+  <meta name="description" content="This page does not exist on alnairbio.com." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body class="selection:bg-indigo-500/15">
+
+  <header class="fixed top-0 left-0 right-0 z-40 top-glass hairline-b">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between gap-4">
+
+      <!-- Authentic Alnair Bio SVG Compass Mark + Transparent Alnair Logo + bio -->
+      <a href="/" class="flex items-center gap-3 group shrink-0" aria-label="Alnair Bio">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="transition-transform duration-700 group-hover:rotate-12">
+          <defs>
+            <linearGradient id="orbitalGrad" x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38D9D6" />
+              <stop offset="50%" stop-color="#56A3F5" />
+              <stop offset="100%" stop-color="#5B5CE6" />
+            </linearGradient>
+            <linearGradient id="starGrad" x1="16" y1="48" x2="48" y2="16" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38D9D6" />
+              <stop offset="100%" stop-color="#5B5CE6" />
+            </linearGradient>
+          </defs>
+          <!-- Incomplete Orbital Ring -->
+          <path d="M 35.5 7.4 A 25 25 0 1 0 53.8 19.8" stroke="url(#orbitalGrad)" stroke-width="4.2" stroke-linecap="round" />
+          <!-- Cyan Satellite Dot -->
+          <circle cx="46.2" cy="11.6" r="3.2" fill="#38D9D6" />
+          <!-- 4-Point Compass Star -->
+          <path d="M32 16L35.2 28.8L48 32L35.2 35.2L32 48L28.8 35.2L16 32L28.8 28.8L32 16Z" fill="url(#starGrad)" />
+        </svg>
+
+        <!-- Wordmark: Transparent Alnair PNG (THERAPEUTICS masked out) + 'bio' to the side -->
+        <div class="flex items-start select-none">
+          <img
+            src="/assets/logos/alnair-logo-white.png"
+            alt="Alnair"
+            class="header-alnair-png translate-y-[3px]"
+          />
+          <span
+            class="ml-1.5 text-[20px] sm:text-[21.5px] font-normal tracking-[-0.03em] leading-none translate-y-[2px]"
+            style="color: var(--logo-bio)"
+          >bio</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-4 sm:gap-6 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.13em] uppercase">
+        <a href="/" class="hidden sm:inline text-muted-ink minimal-link">[ &larr; BACK TO HOME ]</a>
+        <button
+          id="theme-btn"
+          type="button"
+          onclick="toggleTheme()"
+          class="px-3 py-1.5 rounded-full hairline-border text-muted-ink transition-colors cursor-pointer"
+          aria-label="Switch color theme"
+        >
+          [ <span id="theme-text">LIGHT / DARK</span> ]
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-6xl mx-auto px-6 sm:px-10">
+    <section class="min-h-[78vh] pt-32 flex flex-col justify-center">
+      <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-6">
+        <span class="text-indigo-brand">404</span> / PAGE NOT FOUND
+      </div>
+      <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-normal tracking-[-0.03em] leading-[1.15] max-w-3xl">
+        This page is not <span style="color: var(--brand-violet)">here.</span>
+      </h1>
+      <p class="mt-6 text-lg text-muted-ink max-w-xl">
+        The address may be out of date. The home page and the policy page are below.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-8 font-mono-tech text-[11px] tracking-[0.15em] uppercase">
+        <a href="/" class="minimal-link text-indigo-brand"><span>Go to the home page</span><span>&rarr;</span></a>
+        <a href="/policy/" class="minimal-link text-muted-ink"><span>Policy</span></a>
+      </div>
+    </section>
+
+    <footer class="mt-16 py-10 hairline-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-muted-ink">
+      <span>&copy; <span id="footer-year">2026</span> ALNAIR BIO</span>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="mailto:ask@alnairbio.com" class="minimal-link"><span>ask@alnairbio.com</span><span>&nearr;</span></a>
+        <a href="/" class="minimal-link"><span>Home</span></a>
+        <a href="/policy/" class="minimal-link"><span>Policy</span></a>
+        <span>CHICAGO, IL</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    let isDarkTheme = false;
+    function toggleTheme() {
+      isDarkTheme = !isDarkTheme;
+      const root = document.documentElement;
+      const label = document.getElementById('theme-text');
+      if (isDarkTheme) {
+        root.setAttribute('data-theme', 'dark');
+        label.textContent = 'DARK / LIGHT';
+      } else {
+        root.removeAttribute('data-theme');
+        label.textContent = 'LIGHT / DARK';
+      }
+    }
+    const yearEl = document.getElementById('footer-year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>

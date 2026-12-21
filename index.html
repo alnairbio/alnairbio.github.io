@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alnair Bio | The Physical Bridge for AI in Oncology</title>
+  <meta name="description" content="Alnair Bio is building a programmable nanocarrier that gives drug candidates predictable biodistribution. The physical bridge for AI in oncology." />
+  <link rel="canonical" href="https://www.alnairbio.com/" />
+  <meta name="theme-color" content="#F8FAFC" />
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Alnair Bio" />
+  <meta property="og:url" content="https://www.alnairbio.com/" />
+  <meta property="og:title" content="Alnair Bio | The Physical Bridge for AI in Oncology" />
+  <meta property="og:description" content="Alnair Bio is building a programmable nanocarrier that gives drug candidates predictable biodistribution. The physical bridge for AI in oncology." />
+  <meta property="og:image" content="https://www.alnairbio.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <!-- Three.js r128 (served from this site) -->
+  <script src="assets/vendor/three.min.js"></script>
+
+  <link rel="stylesheet" href="assets/site.css" />
+
+</head>
+<body class="selection:bg-indigo-500/15">
+
+  <!-- Hidden SVG Color-Preserving Filters so Transparent Dark-Ink PNGs Appear Cleanly in Dark Mode -->
+  <svg width="0" height="0" class="fixed pointer-events-none opacity-0" aria-hidden="true">
+    <defs>
+      <!-- Maps white pixels of transparent alnair-logo-white.png to #0B101E in Light Mode -->
+      <filter id="alnair-white-to-navy" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0 0 0 0 0.043
+          0 0 0 0 0.063
+          0 0 0 0 0.118
+          0 0 0 1 0" />
+      </filter>
+      <!-- Lifts #800000 UChicago maroon to crisp high-contrast crimson in Dark Mode while keeping white crest details pure white -->
+      <filter id="uchicago-maroon-lift" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          1.88 0.00 0.00 0 0.02
+          0.62 1.00 0.00 0 0.02
+          0.68 0.00 1.00 0 0.03
+          0.00 0.00 0.00 1 0.00" />
+      </filter>
+      <!-- Inverts lightness of dark black/navy ink while preserving original brand hues -->
+      <filter id="dark-ink-to-white" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          -1  0  0 0 1
+           0 -1  0 0 1
+           0  0 -1 0 1
+           0  0  0 1 0" result="inv" />
+        <feColorMatrix in="inv" type="hueRotate" values="180" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- LAYER 0: Fixed GPU WebGL Porous Silica Nanocarrier -->
+  <canvas id="nanocarrier-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimalist Sticky Top Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 top-glass hairline-b">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between gap-4">
+
+      <!-- Authentic Alnair Bio SVG Compass Mark + Transparent Alnair Logo + bio -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0" aria-label="Alnair Bio">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="transition-transform duration-700 group-hover:rotate-12">
+          <defs>
+            <linearGradient id="orbitalGrad" x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38D9D6" />
+              <stop offset="50%" stop-color="#56A3F5" />
+              <stop offset="100%" stop-color="#5B5CE6" />
+            </linearGradient>
+            <linearGradient id="starGrad" x1="16" y1="48" x2="48" y2="16" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38D9D6" />
+              <stop offset="100%" stop-color="#5B5CE6" />
+            </linearGradient>
+          </defs>
+          <!-- Incomplete Orbital Ring -->
+          <path d="M 35.5 7.4 A 25 25 0 1 0 53.8 19.8" stroke="url(#orbitalGrad)" stroke-width="4.2" stroke-linecap="round" />
+          <!-- Cyan Satellite Dot -->
+          <circle cx="46.2" cy="11.6" r="3.2" fill="#38D9D6" />
+          <!-- 4-Point Compass Star -->
+          <path d="M32 16L35.2 28.8L48 32L35.2 35.2L32 48L28.8 35.2L16 32L28.8 28.8L32 16Z" fill="url(#starGrad)" />
+        </svg>
+
+        <!-- Wordmark: Transparent Alnair PNG (THERAPEUTICS masked out) + 'bio' to the side -->
+        <div class="flex items-start select-none">
+          <img
+            src="assets/logos/alnair-logo-white.png"
+            alt="Alnair"
+            class="header-alnair-png translate-y-[3px]"
+          />
+          <span
+            class="ml-1.5 text-[20px] sm:text-[21.5px] font-normal tracking-[-0.03em] leading-none translate-y-[2px]"
+            style="color: var(--logo-bio)"
+          >bio</span>
+        </div>
+      </a>
+
+      <!-- Live Scroll-Driven Carrier State Telemetry + Light/Dark Toggle -->
+      <div class="flex items-center gap-4 sm:gap-6 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.13em] uppercase">
+        <div class="hidden md:flex items-center gap-2.5 text-muted-ink">
+          <span id="telemetry-dot" class="w-1.5 h-1.5 rounded-full transition-colors duration-300" style="background-color: #36D6D3"></span>
+          <span>CARRIER STATE:</span>
+          <span id="telemetry-state" style="color: var(--text-primary)">[ 01 &middot; SEALED IN CIRCULATION ]</span>
+          <span id="telemetry-pct" class="opacity-60 w-9 text-right">00%</span>
+        </div>
+
+        <button
+          id="theme-btn"
+          type="button"
+          onclick="toggleTheme()"
+          class="px-3 py-1.5 rounded-full hairline-border text-muted-ink hover:text-indigo-brand transition-colors cursor-pointer"
+          aria-label="Switch color theme"
+        >
+          [ <span id="theme-text">LIGHT / DARK</span> ]
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fixed Bottom Telemetry Pill -->
+  <div class="md:hidden fixed bottom-4 left-6 right-6 z-30 pointer-events-none flex justify-between items-center px-3.5 py-2 rounded-full top-glass hairline-border font-mono-tech text-[9.5px] tracking-[0.11em] uppercase text-muted-ink">
+    <div class="flex items-center gap-2 truncate">
+      <span id="telemetry-dot-mobile" class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: #36D6D3"></span>
+      <span id="telemetry-state-mobile" class="truncate" style="color: var(--text-primary)">[ 01 &middot; SEALED IN CIRCULATION ]</span>
+    </div>
+    <span id="telemetry-pct-mobile" class="opacity-70 ml-2 shrink-0">00%</span>
+  </div>
+
+  <!-- LAYER 1: Stripped-Down Swiss Editorial Architecture (5 Quiet Sections) -->
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-6 sm:px-10">
+
+    <!-- ===================================================================
+         00 / ALNAIR BIO (BLUEYARD-STYLE HERO: CENTERED UP TOP + RISING DOME)
+         =================================================================== -->
+    <section class="min-h-screen pt-24 pb-10 flex flex-col justify-between">
+      <!-- Centered Upper-Half Editorial Block -->
+      <div class="pt-3 sm:pt-6 max-w-4xl mx-auto text-center flex flex-col items-center">
+        <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-5">
+          <span class="text-indigo-brand">00</span> / ALNAIR BIO
+        </div>
+
+        <h1 class="text-2xl sm:text-5xl lg:text-[3.35rem] font-medium tracking-[-0.035em] leading-[1.1]">
+          A programmable nanocarrier providing <span class="alnair-gradient-text whitespace-nowrap">predictable biodistribution</span> <span class="whitespace-nowrap">for drug candidates.</span>
+        </h1>
+
+        <p class="mt-5 text-lg sm:text-2xl text-muted-ink font-normal leading-[1.45] max-w-xl" style="text-wrap: balance;">
+          The physical bridge for AI in oncology.
+        </p>
+      </div>
+
+      <!-- Open Lower Half Reserved for the Rising Top Hemisphere of the Nanocarrier -->
+      <div class="min-h-[42vh] sm:min-h-[45vh] flex flex-col justify-end">
+        <div class="pt-5 flex items-center justify-between font-mono-tech text-[11px] tracking-[0.15em] uppercase text-muted-ink">
+          <span>SCROLL TO UNLOCK CARRIER &darr;</span>
+          <span class="hidden sm:inline opacity-70">CHICAGO, IL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         01 / THE PROBLEM (TEXT WRAPS AROUND SHRINKING NANOCARRIER)
+         =================================================================== -->
+    <section class="min-h-[76vh] py-28 sm:py-36 hairline-t flex items-center">
+      <div class="w-full">
+        <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-6">
+          <span class="text-indigo-brand">01</span> / THE PROBLEM
+        </div>
+
+        <div class="w-full wrap-prose-zone" data-carrier-wrap>
+          <div class="carrier-shape-spacer" aria-hidden="true"></div>
+          <h2 id="scrub-01" class="text-3xl sm:text-5xl lg:text-[3.4rem] font-normal tracking-[-0.03em] leading-[1.15]">
+            Cancer drugs <span data-violet>work,</span> they just go <span data-violet>everywhere.</span>
+          </h2>
+          <div class="wrap-measure-end" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 / THE BLIND SPOT (AI STRUCTURE VS. IN VIVO DELIVERY)
+         =================================================================== -->
+    <section class="min-h-[78vh] py-28 sm:py-36 hairline-t flex items-center">
+      <div class="w-full">
+        <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-6">
+          <span class="text-indigo-brand">02</span> / THE BLIND SPOT
+        </div>
+
+        <div class="w-full wrap-prose-zone" data-carrier-wrap>
+          <div class="carrier-shape-spacer" aria-hidden="true"></div>
+          <h2 id="scrub-02" class="text-3xl sm:text-5xl lg:text-[3.25rem] font-normal tracking-[-0.03em] leading-[1.16]">
+            AI can predict chemical and protein structures, but it can&rsquo;t yet achieve generalizable <span data-violet>PK,</span> <span data-violet>biodistribution,</span> and <span data-violet>toxicity.</span>
+          </h2>
+          <div class="wrap-measure-end" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 / THE UNLOCK (METABOLIC SENSING -> PORE CAP LOOSENING)
+         =================================================================== -->
+    <section class="min-h-[78vh] py-28 sm:py-36 hairline-t flex items-center">
+      <div class="w-full">
+        <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-6">
+          <span class="text-indigo-brand">03</span> / THE UNLOCK
+        </div>
+
+        <div class="w-full wrap-prose-zone" data-carrier-wrap>
+          <div class="carrier-shape-spacer" aria-hidden="true"></div>
+          <h2 id="scrub-03" class="text-3xl sm:text-5xl lg:text-[3.3rem] font-normal tracking-[-0.03em] leading-[1.15]">
+            Imagine what AI could <span data-violet>design</span> if its models already <span data-violet>knew</span> where its compounds would <span data-violet>go.</span>
+          </h2>
+          <div class="wrap-measure-end" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04 / THE PLATFORM (PREDICTABLE PK ENVELOPE ACROSS SOLID CANCERS)
+         =================================================================== -->
+    <section class="min-h-[80vh] py-28 sm:py-36 hairline-t flex items-center">
+      <div class="w-full">
+        <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-6">
+          <span class="text-indigo-brand">04</span> / THE PLATFORM
+        </div>
+
+        <div class="w-full wrap-prose-zone" data-carrier-wrap>
+          <div class="carrier-shape-spacer" aria-hidden="true"></div>
+          <h2 id="scrub-04" class="text-3xl sm:text-5xl lg:text-[3.1rem] font-normal tracking-[-0.03em] leading-[1.18]">
+            Alnair Bio&rsquo;s patented nanocarrier platform has demonstrated an <em class="italic">in vivo</em> <span data-violet>predictable PK envelope</span> across diverse payloads for all <span data-violet>accessible solid cancers.</span>
+          </h2>
+
+          <!-- Interactive Loaded Payloads Selector (Wraps naturally around the 3D nanocarrier) -->
+          <div class="mt-10 pt-7 hairline-t">
+            <div class="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-4">
+              LOADED PAYLOADS &middot; <span id="active-payload-label" style="color: var(--text-primary)">PLATINUM AGENTS</span>
+            </div>
+
+            <div role="radiogroup" aria-label="Select loaded drug payload category">
+              <button
+                type="button"
+                class="payload-pill"
+                style="--pill-color: #EF4444"
+                data-payload="Chemotherapies"
+                data-color="#EF4444"
+                data-active="false"
+                aria-checked="false"
+                role="radio"
+                onclick="selectLoadedPayload(this)"
+              >
+                <span class="payload-dot"></span>
+                <span>Chemotherapies</span>
+              </button>
+
+              <button
+                type="button"
+                class="payload-pill"
+                style="--pill-color: #EAB308"
+                data-payload="Platinum Agents"
+                data-color="#EAB308"
+                data-active="true"
+                aria-checked="true"
+                role="radio"
+                onclick="selectLoadedPayload(this)"
+              >
+                <span class="payload-dot"></span>
+                <span>Platinum Agents</span>
+              </button>
+
+              <button
+                type="button"
+                class="payload-pill"
+                style="--pill-color: #F97316"
+                data-payload="Metal Complexes"
+                data-color="#F97316"
+                data-active="false"
+                aria-checked="false"
+                role="radio"
+                onclick="selectLoadedPayload(this)"
+              >
+                <span class="payload-dot"></span>
+                <span>Metal Complexes</span>
+              </button>
+
+              <button
+                type="button"
+                class="payload-pill"
+                style="--pill-color: #EC4899"
+                data-payload="Inflammasome Agonists"
+                data-color="#EC4899"
+                data-active="false"
+                aria-checked="false"
+                role="radio"
+                onclick="selectLoadedPayload(this)"
+              >
+                <span class="payload-dot"></span>
+                <span>Inflammasome Agonists</span>
+              </button>
+
+              <button
+                type="button"
+                class="payload-pill"
+                style="--pill-color: #10B981"
+                data-payload="Immune Activators"
+                data-color="#10B981"
+                data-active="false"
+                aria-checked="false"
+                role="radio"
+                onclick="selectLoadedPayload(this)"
+              >
+                <span class="payload-dot"></span>
+                <span>Immune Activators</span>
+              </button>
+
+              <button
+                type="button"
+                class="payload-pill"
+                style="--pill-color: #2970FF"
+                data-payload="RAS Inhibitors"
+                data-color="#2970FF"
+                data-active="false"
+                aria-checked="false"
+                role="radio"
+                onclick="selectLoadedPayload(this)"
+              >
+                <span class="payload-dot"></span>
+                <span>RAS Inhibitors</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wrap-measure-end" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         05 / TRACTION (FLOATING LOGO CAROUSEL — STARTS WITH CRI CENTERED)
+         =================================================================== -->
+    <section id="traction-section" class="min-h-[78vh] py-28 sm:py-36 hairline-t flex items-center">
+      <div class="w-full">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+          <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink">
+            <span class="text-indigo-brand">05</span> / TRACTION
+          </div>
+
+          <!-- Minimal Swiss Carousel Controls -->
+          <div class="flex items-center gap-3 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-muted-ink">
+            <button
+              type="button"
+              id="traction-prev"
+              class="px-2.5 py-1 rounded-full hairline-border hover:text-indigo-brand transition-colors cursor-pointer"
+              aria-label="Previous recognition"
+            >
+              &larr;
+            </button>
+            <span id="traction-counter" class="w-16 text-center tabular-nums opacity-75 whitespace-nowrap">01 / 09</span>
+            <button
+              type="button"
+              id="traction-next"
+              class="px-2.5 py-1 rounded-full hairline-border hover:text-indigo-brand transition-colors cursor-pointer"
+              aria-label="Next recognition"
+            >
+              &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Endless Carousel Stage (CRI Centered at Index 0) -->
+        <div id="traction-stage" class="traction-stage-mask" role="region" aria-label="Alnair Bio Traction and Recognition Carousel">
+
+          <!-- 0: CRI — Cancer Research Institute (Starts Centered in Middle) -->
+          <div class="traction-item" data-index="0">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/cri.png"
+                  alt="Cancer Research Institute"
+                  class="traction-raw-img"
+                  data-dark-filter="dark-ink-lift"
+                  data-key-black="true"
+                />
+              </div>
+              <p class="traction-subscript">Tech Innovation Award by CRI</p>
+            </div>
+          </div>
+
+          <!-- 1: Polsky Center for Entrepreneurship and Innovation -->
+          <div class="traction-item" data-index="1">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/polsky.png"
+                  alt="Polsky Center for Entrepreneurship and Innovation"
+                  class="traction-raw-img logo-square"
+                  data-dark-filter="dark-ink-lift"
+                />
+              </div>
+              <p class="traction-subscript">George Shultz Innovation Fund Winner</p>
+            </div>
+          </div>
+
+          <!-- 2: The University of Chicago -->
+          <div class="traction-item" data-index="2">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/uchicago.png"
+                  alt="The University of Chicago"
+                  class="traction-raw-img"
+                  data-dark-filter="uchicago-lift"
+                />
+              </div>
+              <p class="traction-subscript">Duckworth Family Commercial Promise Cancer Research Award</p>
+            </div>
+          </div>
+
+          <!-- 3: Cell Press -->
+          <div class="traction-item" data-index="3">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/cell-press.png"
+                  alt="Cell Press"
+                  class="traction-raw-img"
+                  data-dark-filter="cell-bright"
+                />
+              </div>
+              <p class="traction-subscript">Published in Cell Press</p>
+            </div>
+          </div>
+
+          <!-- 4: USPTO -->
+          <div class="traction-item" data-index="4">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/uspto.webp"
+                  alt="United States Patent and Trademark Office"
+                  class="traction-raw-img"
+                  data-dark-filter="dark-ink-lift"
+                />
+              </div>
+              <p class="traction-subscript">Patented</p>
+            </div>
+          </div>
+
+          <!-- 5: Portal Innovations -->
+          <div class="traction-item" data-index="5">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/portal-innovations.webp"
+                  alt="Portal Innovations"
+                  class="traction-raw-img"
+                  data-dark-filter="invert-mono"
+                />
+              </div>
+              <p class="traction-subscript">Investment</p>
+            </div>
+          </div>
+
+          <!-- 6: Gaingels -->
+          <div class="traction-item" data-index="6">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/gaingels.png"
+                  alt="Gaingels"
+                  class="traction-raw-img logo-square"
+                  data-dark-filter="dark-ink-lift"
+                  data-key-black="true"
+                />
+              </div>
+              <p class="traction-subscript">Investment</p>
+            </div>
+          </div>
+
+          <!-- 7: Illinois Department of Commerce & Economic Opportunity (DCEO) -->
+          <div class="traction-item" data-index="7">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/il-dceo.png"
+                  alt="Illinois Department of Commerce and Economic Opportunity"
+                  class="traction-raw-img"
+                  data-dark-filter="dark-ink-lift"
+                />
+              </div>
+              <p class="traction-subscript">Investment</p>
+            </div>
+          </div>
+
+          <!-- 8: NVC — Edward L. Kaplan, '71 New Venture Challenge -->
+          <div class="traction-item" data-index="8">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/nvc.png"
+                  alt="Edward L. Kaplan '71 New Venture Challenge"
+                  class="traction-raw-img"
+                  data-dark-filter="dark-ink-lift"
+                />
+              </div>
+              <p class="traction-subscript">New Venture Challenge Winner</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Subtle Center Alignment Dots -->
+        <div id="traction-dots" class="mt-6 flex items-center justify-center gap-2" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         QUIET BASELINE FOOTER
+         =================================================================== -->
+    <footer class="py-10 hairline-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-muted-ink mb-12 md:mb-0">
+      <span>&copy; <span id="footer-year">2026</span> ALNAIR BIO</span>
+
+      <div class="flex flex-wrap items-center gap-5">
+        <span id="copy-toast" class="text-indigo-brand opacity-0 transition-opacity duration-300">
+          COPIED
+        </span>
+        <a
+          href="mailto:ask@alnairbio.com"
+          onclick="copyPartnerEmail(event)"
+          class="minimal-link hover:text-indigo-brand transition-colors"
+        >
+          <span>ask@alnairbio.com</span>
+          <span>&nearr;</span>
+        </a>
+        <a
+          href="policy/"
+          class="minimal-link hover:text-indigo-brand transition-colors"
+        >
+          <span>Policy</span>
+        </a>
+        <span>CHICAGO, IL</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Hidden textarea for reliable sandboxed clipboard copy -->
+  <textarea id="clipboard-helper" class="fixed -top-96 left-0 opacity-0 pointer-events-none" aria-hidden="true"></textarea>
+
+  <script>
+    /* =========================================================================
+       1. THEME TOGGLE, PAYLOAD SELECTOR & CLIPBOARD CTA
+       ========================================================================= */
+    let isDarkTheme = false;
+    window.activePayloadHex = '#EAB308'; // Default: Platinum Agents (yellow)
+    window.targetPayloadThreeColor = typeof THREE !== 'undefined' ? new THREE.Color('#EAB308') : null;
+    window.payloadSwitchPulse = 0.0;
+
+    function selectLoadedPayload(btnEl) {
+      if (!btnEl) return;
+      const colorHex = btnEl.getAttribute('data-color') || '#EAB308';
+      const payloadName = btnEl.getAttribute('data-payload') || 'Platinum Agents';
+
+      document.querySelectorAll('.payload-pill').forEach((pill) => {
+        const isCurrent = pill === btnEl;
+        pill.setAttribute('data-active', isCurrent ? 'true' : 'false');
+        pill.setAttribute('aria-checked', isCurrent ? 'true' : 'false');
+      });
+
+      const activeLabel = document.getElementById('active-payload-label');
+      if (activeLabel) {
+        activeLabel.textContent = payloadName.toUpperCase();
+      }
+
+      window.activePayloadHex = colorHex;
+      if (window.targetPayloadThreeColor) {
+        window.targetPayloadThreeColor.set(colorHex);
+      }
+      window.payloadSwitchPulse = 1.0;
+
+      // Sync telemetry dot immediately if currently in stage 03 (Cleaved / Release)
+      if (lastStageKey === '03') {
+        const d1 = document.getElementById('telemetry-dot');
+        const d2 = document.getElementById('telemetry-dot-mobile');
+        if (d1) d1.style.backgroundColor = colorHex;
+        if (d2) d2.style.backgroundColor = colorHex;
+      }
+    }
+
+    function toggleTheme() {
+      isDarkTheme = !isDarkTheme;
+      const root = document.documentElement;
+      const label = document.getElementById('theme-text');
+
+      if (isDarkTheme) {
+        root.setAttribute('data-theme', 'dark');
+        label.textContent = 'DARK / LIGHT';
+      } else {
+        root.removeAttribute('data-theme');
+        label.textContent = 'LIGHT / DARK';
+      }
+
+      syncRasterLogosForTheme();
+
+      if (window.alnairUniforms) {
+        const val = isDarkTheme ? 1.0 : 0.0;
+        window.alnairUniforms.shell.uDarkMode.value = val;
+        window.alnairUniforms.caps.uDarkMode.value = val;
+        window.alnairUniforms.payload.uDarkMode.value = val;
+        window.alnairUniforms.enzymes.uDarkMode.value = val;
+      }
+    }
+
+    /* =========================================================================
+       1B. DARK-MODE RASTER PIXEL ADAPTER FOR PARTNER LOGOS
+       - Lifts only dark/black ink pixels in Dark Mode while preserving brand colors
+       ========================================================================= */
+    function prepareRasterLogoVariants(imgEl) {
+      if (!imgEl.complete || imgEl.naturalWidth === 0 || imgEl.style.display === 'none') return;
+      if (imgEl.dataset.preparedVariants === '1') return;
+
+      const filterType = imgEl.getAttribute('data-dark-filter');
+      if (filterType !== 'dark-ink-lift' && !imgEl.dataset.keyBlack) return;
+
+      try {
+        const w = imgEl.naturalWidth;
+        const h = imgEl.naturalHeight;
+        const cLight = document.createElement('canvas');
+        cLight.width = w;
+        cLight.height = h;
+        const ctxL = cLight.getContext('2d');
+        ctxL.drawImage(imgEl, 0, 0);
+        const lightData = ctxL.getImageData(0, 0, w, h);
+        const dL = lightData.data;
+
+        const cDark = document.createElement('canvas');
+        cDark.width = w;
+        cDark.height = h;
+        const ctxD = cDark.getContext('2d');
+        const darkData = ctxD.createImageData(w, h);
+        const dD = darkData.data;
+
+        // Detect if a .jpg file has an opaque black background at all 4 corners
+        const cornerOpaqueBlack =
+          imgEl.dataset.keyBlack === 'true' &&
+          dL[3] > 245 && dL[0] < 12 && dL[1] < 12 && dL[2] < 12;
+
+        for (let i = 0; i < dL.length; i += 4) {
+          let r = dL[i];
+          let g = dL[i + 1];
+          let b = dL[i + 2];
+          let a = dL[i + 3];
+
+          if (cornerOpaqueBlack && r < 14 && g < 14 && b < 14) {
+            const maxC = Math.max(r, g, b);
+            a = maxC < 6 ? 0 : Math.round(((maxC - 6) / 8) * 255);
+            dL[i + 3] = a;
+          }
+
+          let dr = r, dg = g, db = b, da = a;
+          if (a > 8) {
+            const maxC = Math.max(r, g, b);
+            const minC = Math.min(r, g, b);
+            const chroma = maxC - minC;
+            const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+            // Lift dark neutral black/charcoal OR deep CRI indigo ink to crisp light ink
+            const isDarkNeutral = lum < 85 && chroma < 38;
+            const isDeepIndigo = lum < 70 && b > r && (b - g) > 25 && r < 65;
+
+            if (isDarkNeutral || isDeepIndigo) {
+              const lift = 246 - lum * 0.35;
+              dr = Math.min(255, Math.round(lift));
+              dg = Math.min(255, Math.round(lift + 2));
+              db = Math.min(255, Math.round(lift + 6));
+            }
+          }
+
+          dD[i] = dr;
+          dD[i + 1] = dg;
+          dD[i + 2] = db;
+          dD[i + 3] = da;
+        }
+
+        ctxL.putImageData(lightData, 0, 0);
+        ctxD.putImageData(darkData, 0, 0);
+
+        imgEl.dataset.preparedVariants = '1';
+        imgEl.dataset.lightUrl = cornerOpaqueBlack ? cLight.toDataURL('image/png') : imgEl.src;
+        imgEl.dataset.darkUrl = cDark.toDataURL('image/png');
+        imgEl.setAttribute('data-canvas-adapted', 'true');
+        imgEl.src = isDarkTheme ? imgEl.dataset.darkUrl : imgEl.dataset.lightUrl;
+      } catch (err) {
+        // Cross-origin or file:// fallback stays handled cleanly via CSS SVG filter
+      }
+    }
+
+    function syncRasterLogosForTheme() {
+      document.querySelectorAll('.traction-raw-img').forEach((imgEl) => {
+        if (imgEl.dataset.lightUrl && imgEl.dataset.darkUrl) {
+          imgEl.src = isDarkTheme ? imgEl.dataset.darkUrl : imgEl.dataset.lightUrl;
+        }
+      });
+    }
+
+    function copyPartnerEmail(e) {
+      const helper = document.getElementById('clipboard-helper');
+      if (!helper) return;
+      helper.value = 'ask@alnairbio.com';
+      helper.select();
+      helper.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        if (toast) {
+          toast.style.opacity = '1';
+          setTimeout(() => { toast.style.opacity = '0'; }, 2200);
+        }
+      } catch (err) {}
+    }
+
+    /* =========================================================================
+       2. WORD-BY-WORD SCROLL ILLUMINATION
+       ========================================================================= */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrubTargets = [];
+
+    function initScrubText(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const fragments = [];
+
+      function walkNode(node, inViolet, inItalic) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const parts = node.textContent.split(/(\s+)/);
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              fragments.push(' ');
+            } else {
+              const cls = inItalic ? 'scrub-word italic' : 'scrub-word';
+              fragments.push(
+                `<span class="${cls}" data-accent="${inViolet ? '1' : '0'}">${part}</span>`
+              );
+            }
+          });
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          const nextViolet = inViolet || node.hasAttribute('data-violet');
+          const nextItalic =
+            inItalic ||
+            node.tagName === 'EM' ||
+            node.tagName === 'I' ||
+            node.classList.contains('italic');
+          Array.from(node.childNodes).forEach((child) =>
+            walkNode(child, nextViolet, nextItalic)
+          );
+        }
+      }
+
+      Array.from(el.childNodes).forEach((child) => walkNode(child, false, false));
+      el.innerHTML = fragments.join('').replace(/\s+/g, ' ').trim();
+
+      scrubTargets.push({
+        el,
+        words: Array.from(el.querySelectorAll('.scrub-word'))
+      });
+    }
+
+    function updateScrubbedTypography() {
+      if (prefersReducedMotion) {
+        for (let b = 0; b < scrubTargets.length; b++) {
+          scrubTargets[b].words.forEach((span) => {
+            span.style.opacity = '1';
+            if (span.dataset.accent === '1') span.classList.add('accent-word');
+          });
+        }
+        return;
+      }
+
+      const vh = window.innerHeight;
+
+      for (let b = 0; b < scrubTargets.length; b++) {
+        const block = scrubTargets[b];
+        const rect = block.el.getBoundingClientRect();
+        const start = vh * 0.88;
+        const end = vh * 0.42;
+        const spanRange = Math.max(start - end, 1);
+        const progress = Math.min(Math.max((start - rect.top) / spanRange, 0), 1);
+
+        const count = block.words.length;
+        for (let i = 0; i < count; i++) {
+          // Map word thresholds into [0, 0.78] so final words ("toxicity.", "go.", "cancers.") reach full violet illumination in mid-screen
+          const wordThreshold = count > 1 ? (i / (count - 1)) * 0.78 : 0;
+          const local = Math.min(Math.max((progress - wordThreshold) / 0.22, 0), 1);
+          const span = block.words[i];
+          span.style.opacity = (0.18 + local * 0.82).toFixed(3);
+
+          if (span.dataset.accent === '1') {
+            if (local > 0.32) span.classList.add('accent-word');
+            else span.classList.remove('accent-word');
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+       3. SCROLL TELEMETRY READOUT (0% -> 100%)
+       ========================================================================= */
+    let lastStageKey = '';
+
+    function updateTelemetryUI(scrollNorm) {
+      const pctInt = Math.round(scrollNorm * 100);
+      const pctStr = (pctInt < 10 ? '0' : '') + pctInt + '%';
+
+      const pctEl = document.getElementById('telemetry-pct');
+      const pctMobEl = document.getElementById('telemetry-pct-mobile');
+      if (pctEl) pctEl.textContent = pctStr;
+      if (pctMobEl) pctMobEl.textContent = pctStr;
+
+      let stateText = '[ 01 · SEALED IN CIRCULATION ]';
+      let dotColor = '#36D6D3'; // Cyan
+      let stageKey = '01';
+
+      if (scrollNorm >= 0.60) {
+        stateText = '[ 03 · CLEAVED · TUMOR RELEASE ]';
+        dotColor = window.activePayloadHex || '#EAB308';
+        stageKey = '03';
+      } else if (scrollNorm >= 0.30) {
+        stateText = '[ 02 · METABOLIC SENSING ]';
+        dotColor = '#7C5CFF'; // Metabolic Violet
+        stageKey = '02';
+      }
+
+      if (stageKey !== lastStageKey) {
+        lastStageKey = stageKey;
+        const s1 = document.getElementById('telemetry-state');
+        const s2 = document.getElementById('telemetry-state-mobile');
+        const d1 = document.getElementById('telemetry-dot');
+        const d2 = document.getElementById('telemetry-dot-mobile');
+        if (s1) s1.textContent = stateText;
+        if (s2) s2.textContent = stateText;
+        if (d1) d1.style.backgroundColor = dotColor;
+        if (d2) d2.style.backgroundColor = dotColor;
+      }
+    }
+
+    /* =========================================================================
+       4. REAL-TIME CIRCULAR TEXT WRAPPING AROUND THE 3D NANOCARRIER
+          Projects the 3D sphere's screen-space center & radius onto CSS
+          `shape-outside: circle(...)` float spacers inside editorial sections.
+       ========================================================================= */
+    const wrapZoneRecords = [];
+
+    function initWrapZones() {
+      const zones = document.querySelectorAll('[data-carrier-wrap]');
+      zones.forEach((zone) => {
+        const spacer = zone.querySelector('.carrier-shape-spacer');
+        const endMarker = zone.querySelector('.wrap-measure-end');
+        if (spacer && endMarker) {
+          wrapZoneRecords.push({ zone, spacer, endMarker });
+        }
+      });
+    }
+
+    function updateCircularTextWrapping(sphereScreenX, sphereScreenY, paddedRadiusPx) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const isDesktop = vw >= 768;
+
+      for (let i = 0; i < wrapZoneRecords.length; i++) {
+        const rec = wrapZoneRecords[i];
+
+        if (!isDesktop) {
+          rec.spacer.style.width = '0px';
+          rec.spacer.style.height = '0px';
+          rec.spacer.style.shapeOutside = 'none';
+          continue;
+        }
+
+        const rect = rec.zone.getBoundingClientRect();
+
+        // Skip offscreen blocks
+        if (rect.bottom < -120 || rect.top > vh + 120) continue;
+
+        const localCx = sphereScreenX - rect.left;
+        const localCy = sphereScreenY - rect.top;
+
+        // If sphere does not overlap this block vertically or horizontally, release full width
+        const circleLeft = localCx - paddedRadiusPx;
+        const rawIntrusion = rect.width - circleLeft;
+        if (
+          rawIntrusion <= 4 ||
+          localCy + paddedRadiusPx < -20 ||
+          localCy - paddedRadiusPx > rect.height + 20
+        ) {
+          rec.spacer.style.width = '0px';
+          rec.spacer.style.height = '0px';
+          rec.spacer.style.shapeOutside = 'none';
+          continue;
+        }
+
+        // Preserve at least 38% width on the left for legible lines on smaller tablets
+        const maxFloatW = rect.width * 0.62;
+        const floatW = Math.max(0, Math.min(maxFloatW, rawIntrusion));
+        const effectiveCx = Math.max(localCx, rect.width - maxFloatW + paddedRadiusPx);
+
+        // Measure natural text height via non-clearing end marker so float never pushes layout height
+        const contentH = Math.max(rec.endMarker.offsetTop, 48);
+        const cxInFloat = effectiveCx - (rect.width - floatW);
+
+        rec.spacer.style.width = floatW.toFixed(1) + 'px';
+        rec.spacer.style.height = contentH + 'px';
+        rec.spacer.style.shapeOutside =
+          `circle(${paddedRadiusPx.toFixed(1)}px at ${cxInFloat.toFixed(1)}px ${localCy.toFixed(1)}px)`;
+      }
+    }
+
+    /* =========================================================================
+       5. THREE.JS SCROLL-DRIVEN 3D POROUS SILICA NANOCARRIER (RESTORED VERSION)
+          - Hero (scroll = 0): Centered horizontally at bottom horizon so the
+            full top half of the nanocarrier covers the lower half of the page.
+          - Scroll Down: Smoothly shrinks to compact right-side scale while
+            editorial text curves around its circular silhouette.
+       ========================================================================= */
+    function initScrollDrivenNanocarrier() {
+      const canvas = document.getElementById('nanocarrier-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      renderer.setPixelRatio(dpr);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 6.5);
+
+      const rootGroup = new THREE.Group();
+      scene.add(rootGroup);
+
+      // Visible frustum half-extents at z = 0
+      let halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
+      let halfW = halfH * camera.aspect;
+
+      function updateFrustumMetrics() {
+        halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
+        halfW = halfH * camera.aspect;
+      }
+
+      // Fibonacci sphere distribution for 980 uniform porous silica sites
+      const PORE_COUNT = 980;
+      const RADIUS = 1.78;
+      const porePos = new Float32Array(PORE_COUNT * 3);
+      const poreNorm = new Float32Array(PORE_COUNT * 3);
+      const poreSeed = new Float32Array(PORE_COUNT);
+
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < PORE_COUNT; i++) {
+        const y = 1 - (i / (PORE_COUNT - 1)) * 2;
+        const radial = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = goldenAngle * i;
+
+        const nx = Math.cos(theta) * radial;
+        const nz = Math.sin(theta) * radial;
+
+        porePos[i * 3]     = nx * RADIUS;
+        porePos[i * 3 + 1] = y * RADIUS;
+        porePos[i * 3 + 2] = nz * RADIUS;
+
+        poreNorm[i * 3]     = nx;
+        poreNorm[i * 3 + 1] = y;
+        poreNorm[i * 3 + 2] = nz;
+
+        poreSeed[i] = Math.random();
+      }
+
+      /* ---------------------------------------------------------------------
+         LAYER 1: POROUS SILICA SKELETAL SHELL (Hexagonal Pore Rings)
+         --------------------------------------------------------------------- */
+      const shellGeo = new THREE.BufferGeometry();
+      shellGeo.setAttribute('position', new THREE.BufferAttribute(porePos, 3));
+      shellGeo.setAttribute('aNormal', new THREE.BufferAttribute(poreNorm, 3));
+      shellGeo.setAttribute('aSeed', new THREE.BufferAttribute(poreSeed, 1));
+
+      const shellUniforms = {
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uVelocity: { value: 0 },
+        uPixelRatio: { value: dpr },
+        uGroupScale: { value: 1.0 },
+        uDarkMode: { value: 0.0 }
+      };
+
+      const shellMat = new THREE.ShaderMaterial({
+        uniforms: shellUniforms,
+        transparent: true,
+        depthWrite: false,
+        vertexShader: `
+          attribute vec3 aNormal;
+          attribute float aSeed;
+
+          uniform float uTime;
+          uniform vec2 uMouse;
+          uniform float uVelocity;
+          uniform float uPixelRatio;
+          uniform float uGroupScale;
+
+          varying float vLat;
+          varying float vDepth;
+          varying float vRipple;
+
+          void main() {
+            vec3 pos = position;
+
+            // Gentle silica structural breathing
+            pos += aNormal * (sin(uTime * 0.75 + aSeed * 6.2831) * 0.012);
+
+            // Magnetic cursor ripple on nearby pores
+            vec4 worldPos = modelMatrix * vec4(pos, 1.0);
+            vec2 cursorWorld = vec2(uMouse.x * 3.4, uMouse.y * 2.3);
+            float dist = distance(worldPos.xy, cursorWorld);
+            float ripple = smoothstep(1.35, 0.0, dist);
+            pos += aNormal * ripple * (0.06 + uVelocity * 0.12);
+
+            vLat = clamp((aNormal.y + 1.0) * 0.5, 0.0, 1.0);
+            vRipple = ripple;
+
+            vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+            vDepth = clamp((mvPosition.z + 8.6) / 4.2, 0.18, 1.0);
+
+            gl_PointSize = (9.2 + ripple * 2.4) * uGroupScale * uPixelRatio * (5.4 / max(-mvPosition.z, 1.5));
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform float uDarkMode;
+          varying float vLat;
+          varying float vDepth;
+          varying float vRipple;
+
+          void main() {
+            // Hexagonal ring SDF (hollow porous silica frame)
+            vec2 p = abs(gl_PointCoord - vec2(0.5));
+            float hex = max(p.x * 0.866025 + p.y * 0.5, p.y);
+            if (hex > 0.46 || hex < 0.27) discard;
+
+            float edge = (1.0 - smoothstep(0.41, 0.46, hex)) * smoothstep(0.27, 0.32, hex);
+
+            // Alnair Vertical Gradient: Top Cyan (#36D6D3) -> Bottom Indigo (#5D5FEF)
+            vec3 topCyan   = vec3(0.212, 0.839, 0.827);
+            vec3 midSky    = vec3(0.337, 0.639, 0.961);
+            vec3 botIndigo = vec3(0.365, 0.373, 0.937);
+
+            vec3 col = vLat > 0.5
+              ? mix(midSky, topCyan, (vLat - 0.5) * 2.0)
+              : mix(botIndigo, midSky, vLat * 2.0);
+
+            col = mix(col, topCyan, vRipple * 0.4);
+            float baseAlpha = mix(0.36, 0.48, uDarkMode);
+
+            gl_FragColor = vec4(col, edge * baseAlpha * vDepth);
+          }
+        `
+      });
+
+      rootGroup.add(new THREE.Points(shellGeo, shellMat));
+
+      /* ---------------------------------------------------------------------
+         LAYER 2: CLEAVABLE HEXAGONAL MOLECULAR CAPS
+         --------------------------------------------------------------------- */
+      const capGeo = new THREE.BufferGeometry();
+      capGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(porePos), 3));
+      capGeo.setAttribute('aNormal', new THREE.BufferAttribute(new Float32Array(poreNorm), 3));
+      capGeo.setAttribute('aSeed', new THREE.BufferAttribute(new Float32Array(poreSeed), 1));
+
+      const capUniforms = {
+        uTime: { value: 0 },
+        uScroll: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uVelocity: { value: 0 },
+        uPixelRatio: { value: dpr },
+        uGroupScale: { value: 1.0 },
+        uDarkMode: { value: 0.0 }
+      };
+
+      const capMat = new THREE.ShaderMaterial({
+        uniforms: capUniforms,
+        transparent: true,
+        depthWrite: false,
+        vertexShader: `
+          attribute vec3 aNormal;
+          attribute float aSeed;
+
+          uniform float uTime;
+          uniform float uScroll;
+          uniform vec2 uMouse;
+          uniform float uVelocity;
+          uniform float uPixelRatio;
+          uniform float uGroupScale;
+
+          varying float vLat;
+          varying float vAlpha;
+
+          void main() {
+            vec3 pos = position;
+
+            // Phase 2 (0.28 -> 0.60): Metabolic sensing loosening & subtle radial vibration
+            float sensePhase = smoothstep(0.26, 0.58, uScroll);
+            float cleavePhase = smoothstep(0.54, 0.96, uScroll);
+
+            // Stagger cleavage slightly by seed & hemisphere so release feels organic
+            float localCleave = smoothstep(0.0, 1.0, cleavePhase * (0.75 + aSeed * 0.45));
+
+            // Sensing vibration (peaks during mid-scroll, subsides once cleaved)
+            float vibration = sin(uTime * 8.0 + aSeed * 25.0) * 0.025 * sensePhase * (1.0 - localCleave);
+            float slightLift = sensePhase * 0.075 * (0.6 + aSeed * 0.6);
+
+            // Radial cleavage drift outward + gentle tangential float
+            vec3 tangent = normalize(cross(aNormal, vec3(0.0, 1.0, 0.15)) + 0.001);
+            float driftDist = localCleave * (0.95 + aSeed * 1.45);
+            vec3 driftOffset = aNormal * (slightLift + vibration + driftDist)
+                             + tangent * (localCleave * sin(uTime * 0.6 + aSeed * 10.0) * 0.28);
+
+            pos += driftOffset;
+
+            // Cursor magnetic nudge
+            vec4 worldPos = modelMatrix * vec4(pos, 1.0);
+            vec2 cursorWorld = vec2(uMouse.x * 3.4, uMouse.y * 2.3);
+            float dist = distance(worldPos.xy, cursorWorld);
+            float ripple = smoothstep(1.35, 0.0, dist);
+            pos += aNormal * ripple * (0.08 + uVelocity * 0.16);
+
+            vLat = clamp((aNormal.y + 1.0) * 0.5, 0.0, 1.0);
+
+            vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+            float depthFade = clamp((mvPosition.z + 8.6) / 4.2, 0.18, 1.0);
+            vAlpha = depthFade * (1.0 - localCleave * 0.62);
+
+            gl_PointSize = (6.8 - localCleave * 1.3 + ripple * 1.8) * uGroupScale * uPixelRatio * (5.4 / max(-mvPosition.z, 1.5));
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform float uDarkMode;
+          varying float vLat;
+          varying float vAlpha;
+
+          void main() {
+            // Solid hexagonal molecular cap SDF
+            vec2 p = abs(gl_PointCoord - vec2(0.5));
+            float hex = max(p.x * 0.866025 + p.y * 0.5, p.y);
+            if (hex > 0.42) discard;
+
+            float softEdge = 1.0 - smoothstep(0.35, 0.42, hex);
+
+            vec3 topCyan   = vec3(0.212, 0.839, 0.827);
+            vec3 midSky    = vec3(0.337, 0.639, 0.961);
+            vec3 botIndigo = vec3(0.365, 0.373, 0.937);
+
+            vec3 col = vLat > 0.5
+              ? mix(midSky, topCyan, (vLat - 0.5) * 2.0)
+              : mix(botIndigo, midSky, vLat * 2.0);
+
+            float modeOpacity = mix(0.44, 0.58, uDarkMode);
+            gl_FragColor = vec4(col, softEdge * vAlpha * modeOpacity);
+          }
+        `
+      });
+
+      rootGroup.add(new THREE.Points(capGeo, capMat));
+
+      /* ---------------------------------------------------------------------
+         LAYER 3: ENCAPSULATED GOLDEN-AMBER PAYLOAD MOLECULES (#F5A623)
+         --------------------------------------------------------------------- */
+      const PAYLOAD_COUNT = 440;
+      const payloadGeo = new THREE.BufferGeometry();
+      const payCorePos = new Float32Array(PAYLOAD_COUNT * 3);
+      const payPlumeDir = new Float32Array(PAYLOAD_COUNT * 3);
+      const paySeeds = new Float32Array(PAYLOAD_COUNT);
+
+      for (let i = 0; i < PAYLOAD_COUNT; i++) {
+        const u = Math.random();
+        const v = Math.random();
+        const theta = u * 2.0 * Math.PI;
+        const phi = Math.acos(2.0 * v - 1.0);
+        const r = Math.cbrt(Math.random()) * 1.18;
+
+        const dx = Math.sin(phi) * Math.cos(theta);
+        const dy = Math.sin(phi) * Math.sin(theta);
+        const dz = Math.cos(phi);
+
+        payCorePos[i * 3]     = dx * r;
+        payCorePos[i * 3 + 1] = dy * r;
+        payCorePos[i * 3 + 2] = dz * r;
+
+        payPlumeDir[i * 3]     = dx * 0.75 + 0.38;
+        payPlumeDir[i * 3 + 1] = dy * 0.78 + 0.10;
+        payPlumeDir[i * 3 + 2] = dz * 0.75;
+
+        paySeeds[i] = Math.random();
+      }
+
+      payloadGeo.setAttribute('position', new THREE.BufferAttribute(payCorePos, 3));
+      payloadGeo.setAttribute('aPlumeDir', new THREE.BufferAttribute(payPlumeDir, 3));
+      payloadGeo.setAttribute('aSeed', new THREE.BufferAttribute(paySeeds, 1));
+
+      const payloadUniforms = {
+        uTime: { value: 0 },
+        uScroll: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uVelocity: { value: 0 },
+        uPixelRatio: { value: dpr },
+        uGroupScale: { value: 1.0 },
+        uDarkMode: { value: 0.0 },
+        uPayloadColor: { value: new THREE.Color('#EAB308') },
+        uSwitchPulse: { value: 0.0 }
+      };
+
+      const payloadMat = new THREE.ShaderMaterial({
+        uniforms: payloadUniforms,
+        transparent: true,
+        depthWrite: false,
+        vertexShader: `
+          attribute vec3 aPlumeDir;
+          attribute float aSeed;
+
+          uniform float uTime;
+          uniform float uScroll;
+          uniform vec2 uMouse;
+          uniform float uVelocity;
+          uniform float uPixelRatio;
+          uniform float uGroupScale;
+          uniform float uSwitchPulse;
+
+          varying float vAlpha;
+
+          void main() {
+            float sensePhase = smoothstep(0.28, 0.60, uScroll);
+            float releasePhase = smoothstep(0.56, 0.98, uScroll);
+
+            float coreScale = mix(0.84, 1.06, sensePhase) + uSwitchPulse * 0.07;
+            vec3 pos = position * coreScale;
+
+            float orbitSpeed = 0.8 + aSeed * 0.6;
+            pos.x += sin(uTime * orbitSpeed + aSeed * 15.0) * 0.075;
+            pos.y += cos(uTime * (orbitSpeed * 0.9) + aSeed * 11.0) * 0.075;
+            pos.z += sin(uTime * (orbitSpeed * 1.1) + aSeed * 9.0) * 0.075;
+
+            float cycle = fract(uTime * 0.16 + aSeed);
+            float plumeReach = releasePhase * (0.65 + cycle * 2.35);
+            vec3 curl = vec3(
+              sin(cycle * 6.283 + aSeed * 8.0) * 0.18,
+              cos(cycle * 6.283 + aSeed * 6.0) * 0.22,
+              sin(cycle * 6.283 + aSeed * 4.0) * 0.18
+            ) * releasePhase;
+
+            pos += aPlumeDir * plumeReach + curl;
+
+            vec4 worldPos = modelMatrix * vec4(pos, 1.0);
+            vec2 cursorWorld = vec2(uMouse.x * 3.4, uMouse.y * 2.3);
+            float cDist = distance(worldPos.xy, cursorWorld);
+            float cPush = smoothstep(1.2, 0.0, cDist);
+            pos.xy += normalize(worldPos.xy - cursorWorld + 0.0001) * cPush * (0.08 + uVelocity * 0.18) * (0.3 + releasePhase * 0.7);
+
+            vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+            float plumeFade = 1.0 - (cycle * 0.45 * releasePhase);
+            vAlpha = plumeFade * (0.66 + releasePhase * 0.28);
+
+            gl_PointSize = (6.2 + aSeed * 3.6 + releasePhase * 2.0 + uSwitchPulse * 1.8) * uGroupScale * uPixelRatio * (5.2 / max(-mvPosition.z, 1.5));
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform float uDarkMode;
+          uniform vec3 uPayloadColor;
+          varying float vAlpha;
+
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5));
+            if (d > 0.5) discard;
+
+            float glow = 1.0 - smoothstep(0.18, 0.5, d);
+            float alphaScale = mix(0.82, 0.95, uDarkMode);
+
+            gl_FragColor = vec4(uPayloadColor, glow * vAlpha * alphaScale);
+          }
+        `
+      });
+
+      rootGroup.add(new THREE.Points(payloadGeo, payloadMat));
+
+      /* ---------------------------------------------------------------------
+         LAYER 4: VIOLET SURFACE METABOLIC ENZYME TRIGGERS (#7C5CFF)
+         --------------------------------------------------------------------- */
+      const ENZYME_COUNT = 26;
+      const enzymeGeo = new THREE.BufferGeometry();
+      const enzPos = new Float32Array(ENZYME_COUNT * 3);
+      const enzSeed = new Float32Array(ENZYME_COUNT);
+
+      for (let i = 0; i < ENZYME_COUNT; i++) {
+        const idx = Math.floor(((i + 0.5) / ENZYME_COUNT) * PORE_COUNT);
+        enzPos[i * 3]     = porePos[idx * 3] * 1.035;
+        enzPos[i * 3 + 1] = porePos[idx * 3 + 1] * 1.035;
+        enzPos[i * 3 + 2] = porePos[idx * 3 + 2] * 1.035;
+        enzSeed[i] = Math.random();
+      }
+
+      enzymeGeo.setAttribute('position', new THREE.BufferAttribute(enzPos, 3));
+      enzymeGeo.setAttribute('aSeed', new THREE.BufferAttribute(enzSeed, 1));
+
+      const enzymeUniforms = {
+        uTime: { value: 0 },
+        uScroll: { value: 0 },
+        uPixelRatio: { value: dpr },
+        uGroupScale: { value: 1.0 },
+        uDarkMode: { value: 0.0 }
+      };
+
+      const enzymeMat = new THREE.ShaderMaterial({
+        uniforms: enzymeUniforms,
+        transparent: true,
+        depthWrite: false,
+        vertexShader: `
+          attribute float aSeed;
+          uniform float uTime;
+          uniform float uScroll;
+          uniform float uPixelRatio;
+          uniform float uGroupScale;
+
+          varying float vIntensity;
+
+          void main() {
+            float activation = smoothstep(0.22, 0.42, uScroll) * (1.0 - smoothstep(0.75, 1.0, uScroll) * 0.35);
+            float pulse = 1.0 + sin(uTime * 3.0 + aSeed * 6.283) * 0.24 * activation;
+
+            vIntensity = activation;
+
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            gl_PointSize = (9.5 + activation * 10.5) * pulse * uGroupScale * uPixelRatio * (5.2 / max(-mvPosition.z, 1.5));
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform float uDarkMode;
+          varying float vIntensity;
+
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5));
+            if (d > 0.5) discard;
+
+            float soft = 1.0 - smoothstep(0.10, 0.5, d);
+            vec3 violet = vec3(0.486, 0.361, 1.0);
+            float base = mix(0.24, 0.32, uDarkMode);
+
+            gl_FragColor = vec4(violet, soft * (base + vIntensity * 0.65));
+          }
+        `
+      });
+
+      rootGroup.add(new THREE.Points(enzymeGeo, enzymeMat));
+
+      window.alnairUniforms = {
+        shell: shellUniforms,
+        caps: capUniforms,
+        payload: payloadUniforms,
+        enzymes: enzymeUniforms
+      };
+
+      /* ---------------------------------------------------------------------
+         HERO HORIZON DOME -> COMPACT SIDE NANOCARRIER CHOREOGRAPHY
+         --------------------------------------------------------------------- */
+      const pointer = { targetX: 0, targetY: 0, x: 0, y: 0, velocity: 0 };
+      let targetScrollNorm = 0;
+      let smoothScrollNorm = 0;
+      let targetHeroMorph = 0;
+      let smoothHeroMorph = 0;
+
+      function computeScrollMetrics() {
+        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        targetScrollNorm = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+        // Morph from BlueYard lower-half horizon dome (0) -> compact side sphere (1) over first ~88vh of scroll
+        targetHeroMorph = Math.min(Math.max(window.scrollY / Math.max(window.innerHeight * 0.88, 1), 0), 1);
+      }
+
+      function computeDesiredTransform(heroMorph, scrollNorm) {
+        // Hermite ease on heroMorph so departure & landing feel organic
+        const m = heroMorph * heroMorph * (3.0 - 2.0 * heroMorph);
+        const isDesktop = window.innerWidth >= 768;
+
+        // HERO STATE (m = 0): Center sits right along the bottom edge of the screen (-halfH * 1.05)
+        // while heroScale lifts the full northern hemisphere up to y ≈ -0.05 * halfH (covering ~48-50% of page!)
+        const heroScale = (halfH * 1.01) / RADIUS;
+        const heroX = 0.0;
+        const heroY = -halfH * 1.06;
+
+        // SETTLED STATE (m = 1): Shrinks down to compact right-side scale matching the current size
+        const settledScale = isDesktop ? (0.81 - scrollNorm * 0.07) : 0.68;
+        const settledX = isDesktop
+          ? Math.min(halfW * 0.44, Math.max(0.85, halfW - RADIUS * settledScale * 1.08))
+          : 0.0;
+        const settledY = isDesktop ? 0.0 : 0.06;
+
+        return {
+          x: THREE.MathUtils.lerp(heroX, settledX, m),
+          y: THREE.MathUtils.lerp(heroY, settledY, m),
+          scale: THREE.MathUtils.lerp(heroScale, settledScale, m)
+        };
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.targetX = (e.clientX / window.innerWidth) * 2 - 1;
+        pointer.targetY = -(e.clientY / window.innerHeight) * 2 + 1;
+      }, { passive: true });
+
+      window.addEventListener('scroll', () => {
+        computeScrollMetrics();
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        const newDpr = Math.min(window.devicePixelRatio || 1, 2);
+        renderer.setPixelRatio(newDpr);
+        updateFrustumMetrics();
+        shellUniforms.uPixelRatio.value = newDpr;
+        capUniforms.uPixelRatio.value = newDpr;
+        payloadUniforms.uPixelRatio.value = newDpr;
+        enzymeUniforms.uPixelRatio.value = newDpr;
+        computeScrollMetrics();
+      });
+
+      let isTabVisible = true;
+      document.addEventListener('visibilitychange', () => {
+        isTabVisible = !document.hidden;
+      });
+
+      // Set exact initial transform on Frame 0
+      computeScrollMetrics();
+      smoothScrollNorm = targetScrollNorm;
+      smoothHeroMorph = targetHeroMorph;
+      const initial = computeDesiredTransform(smoothHeroMorph, smoothScrollNorm);
+      rootGroup.position.set(initial.x, initial.y, 0);
+      rootGroup.scale.setScalar(initial.scale);
+
+      // Reusable projection vectors for 3D -> 2D CSS circular text wrapping
+      const projCenter = new THREE.Vector3();
+      const projEdge = new THREE.Vector3();
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isTabVisible) return;
+
+        const elapsed = prefersReducedMotion ? 0 : clock.getElapsedTime();
+
+        // 1. Damped cursor tracking (lerp = 0.06)
+        const dx = pointer.targetX - pointer.x;
+        const dy = pointer.targetY - pointer.y;
+        pointer.x += dx * 0.06;
+        pointer.y += dy * 0.06;
+        const rawVel = Math.min(Math.hypot(dx, dy) * 2.0, 1.0);
+        pointer.velocity += (rawVel - pointer.velocity) * 0.08;
+
+        // 2. Smooth reversible scroll interpolation
+        smoothScrollNorm += (targetScrollNorm - smoothScrollNorm) * 0.075;
+        smoothHeroMorph += (targetHeroMorph - smoothHeroMorph) * 0.075;
+
+        // 3. Interpolate Hero Horizon Dome -> Compact Right-Side Sphere
+        const desired = computeDesiredTransform(smoothHeroMorph, smoothScrollNorm);
+
+        rootGroup.position.x += (desired.x - rootGroup.position.x) * 0.08;
+        rootGroup.position.y += (desired.y + pointer.y * 0.12 - rootGroup.position.y) * 0.08;
+        const nextScale = rootGroup.scale.x + (desired.scale - rootGroup.scale.x) * 0.08;
+        rootGroup.scale.set(nextScale, nextScale, nextScale);
+
+        // Gentle orbital drift + scroll rotation + cursor tilt
+        rootGroup.rotation.y = elapsed * 0.08 + smoothScrollNorm * 1.15 + pointer.x * 0.42;
+        rootGroup.rotation.x = -pointer.y * 0.26 + Math.sin(elapsed * 0.22) * 0.06;
+
+        // 4. Update GPU Shader Uniforms (including proportional point scaling for hero dome)
+        shellUniforms.uTime.value = elapsed;
+        shellUniforms.uMouse.value.set(pointer.x, pointer.y);
+        shellUniforms.uVelocity.value = pointer.velocity;
+        shellUniforms.uGroupScale.value = nextScale;
+
+        capUniforms.uTime.value = elapsed;
+        capUniforms.uScroll.value = smoothScrollNorm;
+        capUniforms.uMouse.value.set(pointer.x, pointer.y);
+        capUniforms.uVelocity.value = pointer.velocity;
+        capUniforms.uGroupScale.value = nextScale;
+
+        payloadUniforms.uTime.value = elapsed;
+        payloadUniforms.uScroll.value = smoothScrollNorm;
+        payloadUniforms.uMouse.value.set(pointer.x, pointer.y);
+        payloadUniforms.uVelocity.value = pointer.velocity;
+        payloadUniforms.uGroupScale.value = nextScale;
+        if (window.targetPayloadThreeColor) {
+          payloadUniforms.uPayloadColor.value.lerp(window.targetPayloadThreeColor, 0.09);
+        }
+        window.payloadSwitchPulse *= 0.92;
+        payloadUniforms.uSwitchPulse.value = window.payloadSwitchPulse;
+
+        enzymeUniforms.uTime.value = elapsed;
+        enzymeUniforms.uScroll.value = smoothScrollNorm;
+        enzymeUniforms.uGroupScale.value = nextScale;
+
+        // 5. Project 3D Nanocarrier onto 2D Screen Pixels & Update Circular CSS Text Wrapping
+        camera.updateMatrixWorld();
+        projCenter.set(rootGroup.position.x, rootGroup.position.y, 0).project(camera);
+
+        const cleaveHalo = Math.max(0, (smoothScrollNorm - 0.50) * 0.36);
+        const worldWrapRadius = RADIUS * nextScale * (1.06 + cleaveHalo);
+        projEdge.set(rootGroup.position.x + worldWrapRadius, rootGroup.position.y, 0).project(camera);
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const sphereScreenX = (projCenter.x * 0.5 + 0.5) * vw;
+        const sphereScreenY = (-projCenter.y * 0.5 + 0.5) * vh;
+        const paddedRadiusPx = Math.abs((projEdge.x - projCenter.x) * 0.5 * vw) + 26;
+
+        updateCircularTextWrapping(sphereScreenX, sphereScreenY, paddedRadiusPx);
+
+        // 6. Sync Typography Illumination & Monospace Telemetry
+        updateScrubbedTypography();
+        updateTelemetryUI(smoothScrollNorm);
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    }
+
+    /* =========================================================================
+       6. FLOATING TRACTION CAROUSEL (STARTS WITH CRI CENTERED AT INDEX 0)
+       ========================================================================= */
+    function initTractionCarousel() {
+
+      document.querySelectorAll('.traction-raw-img').forEach((imgEl) => {
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          prepareRasterLogoVariants(imgEl);
+        } else {
+          imgEl.addEventListener('load', () => prepareRasterLogoVariants(imgEl));
+        }
+      });
+
+      const stage = document.getElementById('traction-stage');
+      const items = Array.from(document.querySelectorAll('.traction-item'));
+      const dotsContainer = document.getElementById('traction-dots');
+      const counterEl = document.getElementById('traction-counter');
+      const prevBtn = document.getElementById('traction-prev');
+      const nextBtn = document.getElementById('traction-next');
+      const sectionEl = document.getElementById('traction-section');
+
+      if (!stage || items.length === 0) return;
+
+      const total = items.length;
+      let activeIndex = 0; // Index 0 = CRI centered in the middle on load
+      let isHovered = false;
+      let inViewport = false;
+      let autoTimer = null;
+
+      // Build indicator pills
+      const dots = items.map((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'traction-dot';
+        dot.setAttribute('aria-label', `Focus traction item ${idx + 1}`);
+        dot.addEventListener('click', () => {
+          goTo(idx);
+          restartAutoCycle();
+        });
+        dotsContainer.appendChild(dot);
+        return dot;
+      });
+
+      function getCircularOffset(index, current) {
+        let diff = index - current;
+        const half = Math.floor(total / 2);
+        if (diff > half) diff -= total;
+        if (diff < -half) diff += total;
+        return diff;
+      }
+
+      function renderCarousel() {
+        const vw = window.innerWidth;
+        const stepPx = vw < 640 ? 225 : vw < 1024 ? 265 : 305;
+
+        items.forEach((item, idx) => {
+          const offset = getCircularOffset(idx, activeIndex);
+          const absOff = Math.abs(offset);
+
+          let tx = offset * stepPx;
+          // Gently compress outer ring items for subtle spatial depth
+          if (absOff === 2) tx = offset * (stepPx * 0.91);
+          if (absOff >= 3) tx = offset * (stepPx * 0.82);
+
+          const scale = offset === 0 ? 1.08 : absOff === 1 ? 0.86 : absOff === 2 ? 0.72 : 0.58;
+          const opacity = offset === 0 ? 1.0 : absOff === 1 ? 0.58 : absOff === 2 ? (vw < 640 ? 0.0 : 0.28) : 0.0;
+          const grayscale = offset === 0 ? 0 : absOff === 1 ? 12 : 30;
+
+          item.style.transform = `translate(calc(-50% + ${tx.toFixed(1)}px), -50%) scale(${scale})`;
+          item.style.opacity = opacity.toFixed(2);
+          item.style.filter = `grayscale(${grayscale}%)`;
+          item.style.zIndex = String(20 - absOff);
+          item.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
+          item.setAttribute('data-active', offset === 0 ? 'true' : 'false');
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.setAttribute('data-active', idx === activeIndex ? 'true' : 'false');
+        });
+
+        if (counterEl) {
+          const num = activeIndex + 1;
+          counterEl.textContent = `0${num} / 0${total}`;
+        }
+      }
+
+      function goTo(newIndex) {
+        activeIndex = ((newIndex % total) + total) % total;
+        renderCarousel();
+      }
+
+      // Click any flanking floating logo to glide it into the center spotlight
+      items.forEach((item, idx) => {
+        item.addEventListener('click', () => {
+          if (idx !== activeIndex) {
+            goTo(idx);
+            restartAutoCycle();
+          }
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          goTo(activeIndex - 1);
+          restartAutoCycle();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          goTo(activeIndex + 1);
+          restartAutoCycle();
+        });
+      }
+
+      // Pointer / Touch Swipe Support
+      let dragStartX = null;
+      stage.addEventListener('pointerdown', (e) => {
+        dragStartX = e.clientX;
+      }, { passive: true });
+
+      stage.addEventListener('pointerup', (e) => {
+        if (dragStartX === null) return;
+        const deltaX = e.clientX - dragStartX;
+        dragStartX = null;
+        if (Math.abs(deltaX) > 36) {
+          goTo(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
+          restartAutoCycle();
+        }
+      }, { passive: true });
+
+      stage.addEventListener('mouseenter', () => { isHovered = true; });
+      stage.addEventListener('mouseleave', () => { isHovered = false; });
+
+      // Keep CRI centered until user actually scrolls 05 / TRACTION into view
+      function restartAutoCycle() {
+        if (autoTimer) clearInterval(autoTimer);
+        if (prefersReducedMotion) return;
+        autoTimer = setInterval(() => {
+          if (inViewport && !isHovered && !document.hidden) {
+            goTo(activeIndex + 1);
+          }
+        }, 4000);
+      }
+
+      if ('IntersectionObserver' in window && sectionEl) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const wasInView = inViewport;
+            inViewport = entry.isIntersecting;
+            // Hold CRI centered for a full 4s interval when section first enters view
+            if (inViewport && !wasInView) {
+              restartAutoCycle();
+            }
+          });
+        }, { threshold: 0.35 });
+        observer.observe(sectionEl);
+      }
+
+      window.addEventListener('resize', renderCarousel);
+      renderCarousel();
+    }
+
+    /* =========================================================================
+       7. INITIALIZE ON LOAD
+       ========================================================================= */
+    window.onload = function () {
+      initScrubText('scrub-01');
+      initScrubText('scrub-02');
+      initScrubText('scrub-03');
+      initScrubText('scrub-04');
+      initWrapZones();
+      initTractionCarousel();
+      initScrollDrivenNanocarrier();
+      updateScrubbedTypography();
+
+      // Old links to the policy overlay go to the policy page
+      if (window.location.hash === '#policy') {
+        window.location.replace('policy/');
+      }
+
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    };
+  </script>
+</body>
+</html>

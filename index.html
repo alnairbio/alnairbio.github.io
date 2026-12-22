@@ -1409,7 +1409,12 @@
         const heroY = -halfH * 1.06;
 
         // SETTLED STATE (m = 1): Shrinks down to compact right-side scale matching the current size
-        const settledScale = isDesktop ? (0.81 - scrollNorm * 0.07) : 0.68;
+        // The camera's field of view is vertical, so a fixed scale overflows a portrait phone.
+        // On narrow screens the settled carrier is sized from the screen width instead
+        // (diameter about three quarters of the width), and never larger than before.
+        const settledScale = isDesktop
+          ? (0.81 - scrollNorm * 0.07)
+          : Math.min(0.68, (halfW * 0.74) / RADIUS);
         const settledX = isDesktop
           ? Math.min(halfW * 0.44, Math.max(0.85, halfW - RADIUS * settledScale * 1.08))
           : 0.0;
@@ -1489,6 +1494,8 @@
         rootGroup.position.y += (desired.y + pointer.y * 0.12 - rootGroup.position.y) * 0.08;
         const nextScale = rootGroup.scale.x + (desired.scale - rootGroup.scale.x) * 0.08;
         rootGroup.scale.set(nextScale, nextScale, nextScale);
+        // Dot size follows the carrier's scale, with a floor on narrow screens so the dots stay visible
+        const pointScale = window.innerWidth >= 768 ? nextScale : Math.max(nextScale, 0.58);
 
         // Gentle orbital drift + scroll rotation + cursor tilt
         rootGroup.rotation.y = elapsed * 0.08 + smoothScrollNorm * 1.15 + pointer.x * 0.42;
@@ -1498,19 +1505,19 @@
         shellUniforms.uTime.value = elapsed;
         shellUniforms.uMouse.value.set(pointer.x, pointer.y);
         shellUniforms.uVelocity.value = pointer.velocity;
-        shellUniforms.uGroupScale.value = nextScale;
+        shellUniforms.uGroupScale.value = pointScale;
 
         capUniforms.uTime.value = elapsed;
         capUniforms.uScroll.value = smoothScrollNorm;
         capUniforms.uMouse.value.set(pointer.x, pointer.y);
         capUniforms.uVelocity.value = pointer.velocity;
-        capUniforms.uGroupScale.value = nextScale;
+        capUniforms.uGroupScale.value = pointScale;
 
         payloadUniforms.uTime.value = elapsed;
         payloadUniforms.uScroll.value = smoothScrollNorm;
         payloadUniforms.uMouse.value.set(pointer.x, pointer.y);
         payloadUniforms.uVelocity.value = pointer.velocity;
-        payloadUniforms.uGroupScale.value = nextScale;
+        payloadUniforms.uGroupScale.value = pointScale;
         if (window.targetPayloadThreeColor) {
           payloadUniforms.uPayloadColor.value.lerp(window.targetPayloadThreeColor, 0.09);
         }
@@ -1519,7 +1526,7 @@
 
         enzymeUniforms.uTime.value = elapsed;
         enzymeUniforms.uScroll.value = smoothScrollNorm;
-        enzymeUniforms.uGroupScale.value = nextScale;
+        enzymeUniforms.uGroupScale.value = pointScale;
 
         // 5. Project 3D Nanocarrier onto 2D Screen Pixels & Update Circular CSS Text Wrapping
         camera.updateMatrixWorld();

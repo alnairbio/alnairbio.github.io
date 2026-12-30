@@ -30,7 +30,7 @@
   <!-- Sets the theme before the page paints (dark by default, choice remembered) -->
   <script src="assets/theme.js"></script>
 
-  <link rel="stylesheet" href="assets/site.css?v=20261230" />
+  <link rel="stylesheet" href="assets/site.css?v=20261230b" />
 
 </head>
 <body class="selection:bg-indigo-500/15">
@@ -344,71 +344,179 @@
     </section>
 
     <!-- ===================================================================
-         05 / TRACTION (FULL-WIDTH CONTINUOUS LOGO MARQUEE)
-         The script below copies the nine items once so the loop has no seam.
+         05 / TRACTION (FLOATING LOGO CAROUSEL — STARTS WITH CRI CENTERED)
          =================================================================== -->
-    <section id="traction-section" class="py-16 sm:py-24 hairline-t" data-story="1">
-      <div class="eyebrow mb-10 sm:mb-12"><span class="eyebrow-num">05</span><span class="eyebrow-sep">/</span><span>TRACTION</span></div>
+    <section id="traction-section" class="min-h-[66vh] py-20 sm:py-24 hairline-t flex items-center" data-story="1">
+      <div class="w-full">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+          <div class="eyebrow"><span class="eyebrow-num">05</span><span class="eyebrow-sep">/</span><span>TRACTION</span></div>
 
-      <div class="logo-marquee" role="region" aria-label="Alnair Bio traction and recognition">
-        <div class="logo-marquee-viewport">
-          <ul id="logo-marquee-track" class="logo-marquee-track">
-            <li class="logo-marquee-item">
-              <div class="logo-marquee-logo">
-                <img src="assets/logos/cri.png" alt="Cancer Research Institute" class="traction-raw-img" width="177" height="61" style="--lw: 177px; --lh: 61px" data-dark-filter="dark-ink-lift" data-key-black="true" />
-              </div>
-              <p class="logo-marquee-caption">Tech Innovation Award by CRI</p>
-            </li>
-            <li class="logo-marquee-item">
-              <div class="logo-marquee-logo">
-                <img src="assets/logos/polsky.png" alt="Polsky Center for Entrepreneurship and Innovation" class="traction-raw-img" width="103" height="105" style="--lw: 103px; --lh: 105px" data-dark-filter="dark-ink-lift" />
-              </div>
-              <p class="logo-marquee-caption">George Shultz Innovation Fund Winner</p>
-            </li>
-            <li class="logo-marquee-item">
-              <div class="logo-marquee-logo">
-                <img src="assets/logos/uchicago.png" alt="The University of Chicago" class="traction-raw-img" width="216" height="47" style="--lw: 216px; --lh: 47px" data-dark-filter="uchicago-lift" />
-              </div>
-              <p class="logo-marquee-caption">Duckworth Family Commercial Promise Cancer Research Award</p>
-            </li>
-            <li class="logo-marquee-item">
-              <div class="logo-marquee-logo">
-                <img src="assets/logos/cell-press.png" alt="Cell Press" class="traction-raw-img" width="103" height="105" style="--lw: 103px; --lh: 105px" data-dark-filter="cell-bright" />
-              </div>
-              <p class="logo-marquee-caption">Published in Cell Press</p>
-            </li>
-            <li class="logo-marquee-item">
-              <div class="logo-marquee-logo">
-                <img src="assets/logos/uspto.webp" alt="United States Patent and Trademark Office" class="traction-raw-img" width="148" height="73" style="--lw: 148px; --lh: 73px" data-dark-filter="dark-ink-lift" />
-              </div>
-              <p class="logo-marquee-caption">Patented</p>
-            </li>
-            <li class="logo-marquee-item">
-              <div class="logo-marquee-logo">
-                <img src="assets/logos/portal-innovations.webp" alt="Portal Innovations" class="traction-raw-img" width="191" height="57" style="--lw: 191px; --lh: 57px" data-dark-filter="invert-mono" />
-              </div>
-              <p class="logo-marquee-caption">Investment</p>
-            </li>
-            <li class="logo-marquee-item">
-              <div class="logo-marquee-logo">
-                <img src="assets/logos/gaingels.png" alt="Gaingels" class="traction-raw-img" width="111" height="97" style="--lw: 111px; --lh: 97px" data-dark-filter="dark-ink-lift" data-key-black="true" />
-              </div>
-              <p class="logo-marquee-caption">Investment</p>
-            </li>
-            <li class="logo-marquee-item">
-              <div class="logo-marquee-logo">
-                <img src="assets/logos/il-dceo.png" alt="Illinois Department of Commerce and Economic Opportunity" class="traction-raw-img" width="189" height="57" style="--lw: 189px; --lh: 57px" data-dark-filter="dark-ink-lift" />
-              </div>
-              <p class="logo-marquee-caption">Investment</p>
-            </li>
-            <li class="logo-marquee-item">
-              <div class="logo-marquee-logo">
-                <img src="assets/logos/nvc.png" alt="Edward L. Kaplan '71 New Venture Challenge" class="traction-raw-img" width="122" height="88" style="--lw: 122px; --lh: 88px" data-dark-filter="dark-ink-lift" />
-              </div>
-              <p class="logo-marquee-caption">New Venture Challenge Winner</p>
-            </li>
-          </ul>
+          <!-- Minimal Swiss Carousel Controls -->
+          <div class="flex items-center gap-3 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-muted-ink">
+            <button
+              type="button"
+              id="traction-prev"
+              class="px-2.5 py-1 rounded-full hairline-border hover:text-indigo-brand transition-colors cursor-pointer"
+              aria-label="Previous recognition"
+            >
+              &larr;
+            </button>
+            <span id="traction-counter" class="w-16 text-center tabular-nums opacity-75 whitespace-nowrap">01 / 09</span>
+            <button
+              type="button"
+              id="traction-next"
+              class="px-2.5 py-1 rounded-full hairline-border hover:text-indigo-brand transition-colors cursor-pointer"
+              aria-label="Next recognition"
+            >
+              &rarr;
+            </button>
+          </div>
         </div>
+
+        <!-- Floating Endless Carousel Stage (CRI Centered at Index 0) -->
+        <div id="traction-stage" class="traction-stage-mask" role="region" aria-label="Alnair Bio Traction and Recognition Carousel">
+
+          <!-- 0: CRI — Cancer Research Institute (Starts Centered in Middle) -->
+          <div class="traction-item" data-index="0">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/cri.png"
+                  alt="Cancer Research Institute"
+                  class="traction-raw-img"
+                  data-dark-filter="dark-ink-lift"
+                  data-key-black="true"
+                />
+              </div>
+              <p class="traction-subscript">Tech Innovation Award by CRI</p>
+            </div>
+          </div>
+
+          <!-- 1: Polsky Center for Entrepreneurship and Innovation -->
+          <div class="traction-item" data-index="1">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/polsky.png"
+                  alt="Polsky Center for Entrepreneurship and Innovation"
+                  class="traction-raw-img logo-square"
+                  data-dark-filter="dark-ink-lift"
+                />
+              </div>
+              <p class="traction-subscript">George Shultz Innovation Fund Winner</p>
+            </div>
+          </div>
+
+          <!-- 2: The University of Chicago -->
+          <div class="traction-item" data-index="2">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/uchicago.png"
+                  alt="The University of Chicago"
+                  class="traction-raw-img"
+                  data-dark-filter="uchicago-lift"
+                />
+              </div>
+              <p class="traction-subscript">Duckworth Family Commercial Promise Cancer Research Award</p>
+            </div>
+          </div>
+
+          <!-- 3: Cell Press -->
+          <div class="traction-item" data-index="3">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/cell-press.png"
+                  alt="Cell Press"
+                  class="traction-raw-img"
+                  data-dark-filter="cell-bright"
+                />
+              </div>
+              <p class="traction-subscript">Published in Cell Press</p>
+            </div>
+          </div>
+
+          <!-- 4: USPTO -->
+          <div class="traction-item" data-index="4">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/uspto.webp"
+                  alt="United States Patent and Trademark Office"
+                  class="traction-raw-img"
+                  data-dark-filter="dark-ink-lift"
+                />
+              </div>
+              <p class="traction-subscript">Patented</p>
+            </div>
+          </div>
+
+          <!-- 5: Portal Innovations -->
+          <div class="traction-item" data-index="5">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/portal-innovations.webp"
+                  alt="Portal Innovations"
+                  class="traction-raw-img"
+                  data-dark-filter="invert-mono"
+                />
+              </div>
+              <p class="traction-subscript">Investment</p>
+            </div>
+          </div>
+
+          <!-- 6: Gaingels -->
+          <div class="traction-item" data-index="6">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/gaingels.png"
+                  alt="Gaingels"
+                  class="traction-raw-img logo-square"
+                  data-dark-filter="dark-ink-lift"
+                  data-key-black="true"
+                />
+              </div>
+              <p class="traction-subscript">Investment</p>
+            </div>
+          </div>
+
+          <!-- 7: Illinois Department of Commerce & Economic Opportunity (DCEO) -->
+          <div class="traction-item" data-index="7">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/il-dceo.png"
+                  alt="Illinois Department of Commerce and Economic Opportunity"
+                  class="traction-raw-img"
+                  data-dark-filter="dark-ink-lift"
+                />
+              </div>
+              <p class="traction-subscript">Investment</p>
+            </div>
+          </div>
+
+          <!-- 8: NVC — Edward L. Kaplan, '71 New Venture Challenge -->
+          <div class="traction-item" data-index="8">
+            <div class="traction-float-inner">
+              <div class="traction-logo-box">
+                <img
+                  src="assets/logos/nvc.png"
+                  alt="Edward L. Kaplan '71 New Venture Challenge"
+                  class="traction-raw-img"
+                  data-dark-filter="dark-ink-lift"
+                />
+              </div>
+              <p class="traction-subscript">New Venture Challenge Winner</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Subtle Center Alignment Dots -->
+        <div id="traction-dots" class="mt-6 flex items-center justify-center gap-2" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -1495,23 +1603,11 @@
     }
 
     /* =========================================================================
-       6. TRACTION LOGO MARQUEE (FULL WIDTH, CONTINUOUS, SEAMLESS)
+       6. FLOATING TRACTION CAROUSEL (STARTS WITH CRI CENTERED AT INDEX 0)
        ========================================================================= */
-    function initLogoMarquee() {
-      const track = document.getElementById('logo-marquee-track');
-      if (!track) return;
+    function initTractionCarousel() {
 
-      // A second copy of the nine items follows the first.  The track then slides
-      // left by exactly half its width, which is where the copy starts, so the
-      // loop has no visible seam.
-      const originals = Array.from(track.children);
-      originals.forEach((item) => {
-        const copy = item.cloneNode(true);
-        copy.setAttribute('aria-hidden', 'true');
-        track.appendChild(copy);
-      });
-
-      track.querySelectorAll('.traction-raw-img').forEach((imgEl) => {
+      document.querySelectorAll('.traction-raw-img').forEach((imgEl) => {
         if (imgEl.complete && imgEl.naturalWidth > 0) {
           prepareRasterLogoVariants(imgEl);
         } else {
@@ -1519,21 +1615,158 @@
         }
       });
 
-      if (prefersReducedMotion) return; // stays still and can be scrolled sideways
+      const stage = document.getElementById('traction-stage');
+      const items = Array.from(document.querySelectorAll('.traction-item'));
+      const dotsContainer = document.getElementById('traction-dots');
+      const counterEl = document.getElementById('traction-counter');
+      const prevBtn = document.getElementById('traction-prev');
+      const nextBtn = document.getElementById('traction-next');
+      const sectionEl = document.getElementById('traction-section');
 
-      function setSpeed() {
-        const loopWidth = track.scrollWidth / 2;
-        const pxPerSecond = window.innerWidth < 640 ? 38 : 52;
-        track.style.setProperty('--marquee-duration', (loopWidth / pxPerSecond).toFixed(1) + 's');
+      if (!stage || items.length === 0) return;
+
+      const total = items.length;
+      let activeIndex = 0; // Index 0 = CRI centered in the middle on load
+      let isHovered = false;
+      let inViewport = false;
+      let autoTimer = null;
+
+      // Build indicator pills
+      const dots = items.map((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'traction-dot';
+        dot.setAttribute('aria-label', `Focus traction item ${idx + 1}`);
+        dot.addEventListener('click', () => {
+          goTo(idx);
+          restartAutoCycle();
+        });
+        dotsContainer.appendChild(dot);
+        return dot;
+      });
+
+      function getCircularOffset(index, current) {
+        let diff = index - current;
+        const half = Math.floor(total / 2);
+        if (diff > half) diff -= total;
+        if (diff < -half) diff += total;
+        return diff;
       }
 
-      setSpeed();
-      window.addEventListener('resize', setSpeed);
-      track.classList.add('is-running');
+      function renderCarousel() {
+        const vw = window.innerWidth;
+        const stepPx = vw < 640 ? 225 : vw < 1024 ? 265 : 305;
+
+        items.forEach((item, idx) => {
+          const offset = getCircularOffset(idx, activeIndex);
+          const absOff = Math.abs(offset);
+
+          let tx = offset * stepPx;
+          // Gently compress outer ring items for subtle spatial depth
+          if (absOff === 2) tx = offset * (stepPx * 0.91);
+          if (absOff >= 3) tx = offset * (stepPx * 0.82);
+
+          const scale = offset === 0 ? 1.08 : absOff === 1 ? 0.86 : absOff === 2 ? 0.72 : 0.58;
+          const opacity = offset === 0 ? 1.0 : absOff === 1 ? 0.58 : absOff === 2 ? (vw < 640 ? 0.0 : 0.28) : 0.0;
+          const grayscale = offset === 0 ? 0 : absOff === 1 ? 12 : 30;
+
+          item.style.transform = `translate(calc(-50% + ${tx.toFixed(1)}px), -50%) scale(${scale})`;
+          item.style.opacity = opacity.toFixed(2);
+          item.style.filter = `grayscale(${grayscale}%)`;
+          item.style.zIndex = String(20 - absOff);
+          item.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
+          item.setAttribute('data-active', offset === 0 ? 'true' : 'false');
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.setAttribute('data-active', idx === activeIndex ? 'true' : 'false');
+        });
+
+        if (counterEl) {
+          const num = activeIndex + 1;
+          counterEl.textContent = `0${num} / 0${total}`;
+        }
+      }
+
+      function goTo(newIndex) {
+        activeIndex = ((newIndex % total) + total) % total;
+        renderCarousel();
+      }
+
+      // Click any flanking floating logo to glide it into the center spotlight
+      items.forEach((item, idx) => {
+        item.addEventListener('click', () => {
+          if (idx !== activeIndex) {
+            goTo(idx);
+            restartAutoCycle();
+          }
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          goTo(activeIndex - 1);
+          restartAutoCycle();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          goTo(activeIndex + 1);
+          restartAutoCycle();
+        });
+      }
+
+      // Pointer / Touch Swipe Support
+      let dragStartX = null;
+      stage.addEventListener('pointerdown', (e) => {
+        dragStartX = e.clientX;
+      }, { passive: true });
+
+      stage.addEventListener('pointerup', (e) => {
+        if (dragStartX === null) return;
+        const deltaX = e.clientX - dragStartX;
+        dragStartX = null;
+        if (Math.abs(deltaX) > 36) {
+          goTo(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
+          restartAutoCycle();
+        }
+      }, { passive: true });
+
+      stage.addEventListener('mouseenter', () => { isHovered = true; });
+      stage.addEventListener('mouseleave', () => { isHovered = false; });
+
+      // Keep CRI centered until user actually scrolls 05 / TRACTION into view
+      function restartAutoCycle() {
+        if (autoTimer) clearInterval(autoTimer);
+        if (prefersReducedMotion) return;
+        autoTimer = setInterval(() => {
+          if (inViewport && !isHovered && !document.hidden) {
+            goTo(activeIndex + 1);
+          }
+        }, 4000);
+      }
+
+      if ('IntersectionObserver' in window && sectionEl) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const wasInView = inViewport;
+            inViewport = entry.isIntersecting;
+            // Hold CRI centered for a full 4s interval when section first enters view
+            if (inViewport && !wasInView) {
+              restartAutoCycle();
+            }
+          });
+        }, { threshold: 0.35 });
+        observer.observe(sectionEl);
+      }
+
+      window.addEventListener('resize', renderCarousel);
+      renderCarousel();
     }
 
     /* =========================================================================
-       6B. CLOSING SECTION REVEAL
+       6B. CLOSING BLOCK REVEAL
        ========================================================================= */
     function initReveals() {
       const targets = document.querySelectorAll('[data-reveal]');
@@ -1561,7 +1794,7 @@
       initScrubText('scrub-03');
       initScrubText('scrub-04');
       initWrapZones();
-      initLogoMarquee();
+      initTractionCarousel();
       initReveals();
       initScrollDrivenNanocarrier();
       updateScrubbedTypography();

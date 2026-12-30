@@ -7,7 +7,6 @@
     :root {
       --bg-primary: #F8FAFC;
       --bg-bar: rgba(248, 250, 252, 0.80);
-      --bg-band: rgba(248, 250, 252, 0.74);
       --text-primary: #0B101E;
       --text-muted: #647084;
       --logo-bio: #717A8C;
@@ -22,7 +21,6 @@
     [data-theme="dark"] {
       --bg-primary: #070B14;
       --bg-bar: rgba(7, 11, 20, 0.78);
-      --bg-band: rgba(7, 11, 20, 0.70);
       --text-primary: #F4F7FB;
       --text-muted: #8A96AA;
       --logo-bio: #8E99AD;
@@ -330,86 +328,107 @@
     }
 
     /* =========================================================================
-       05 / TRACTION: FULL-WIDTH CONTINUOUS LOGO MARQUEE
+       05 / TRACTION — FLOATING LOGO CAROUSEL & ADAPTIVE LOGO INKS
        ========================================================================= */
-    .logo-marquee {
+    :root {
+      --logo-ink-primary: #14171F;
+      --logo-cri-ink: #22175B;
+      --logo-maroon: #800000;
+      --logo-polsky-mid: #800000;
+      --logo-uspto-blue: #104B73;
+      --logo-cell-blue: #007CBA;
+      --logo-gaingels-ink: #4D4D4F;
+    }
+
+    [data-theme="dark"] {
+      --logo-ink-primary: #F4F7FB;
+      --logo-cri-ink: #F4F7FB;
+      --logo-maroon: #EC4E60;
+      --logo-polsky-mid: #A81D31;
+      --logo-uspto-blue: #185F90;
+      --logo-cell-blue: #29A8EA;
+      --logo-gaingels-ink: #F4F7FB;
+    }
+
+    .traction-stage-mask {
       position: relative;
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-      padding: 2.5rem 0 2.25rem;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      background-color: var(--bg-band);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .logo-marquee-viewport {
+      width: 100%;
+      height: 295px;
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      touch-action: pan-y;
+      user-select: none;
     }
 
-    .logo-marquee-track {
-      display: flex;
-      align-items: flex-start;
-      width: max-content;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      will-change: transform;
+    @media (min-width: 640px) {
+      .traction-stage-mask {
+        height: 315px;
+      }
     }
 
-    .logo-marquee-track.is-running {
-      animation: logoMarquee var(--marquee-duration, 55s) linear infinite;
-    }
-
-    .logo-marquee:hover .logo-marquee-track.is-running,
-    .logo-marquee:focus-within .logo-marquee-track.is-running {
-      animation-play-state: paused;
-    }
-
-    @keyframes logoMarquee {
-      from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(-50%, 0, 0); }
-    }
-
-    /* Every item has the same width and the same trailing space, so both halves of the loop match */
-    .logo-marquee-item {
-      --logo-scale: 0.84;
-      flex: none;
-      width: 208px;
-      margin-right: 2.25rem;
+    .traction-item {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 245px;
+      transform: translate(-50%, -50%);
+      transition:
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity, filter;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }
 
-    .logo-marquee-logo {
-      height: 92px;
+    @media (min-width: 640px) {
+      .traction-item {
+        width: 290px;
+      }
+    }
+
+    .traction-float-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      animation: tractionFloat 6s ease-in-out infinite;
+    }
+
+    .traction-item:nth-child(even) .traction-float-inner {
+      animation-delay: -3s;
+    }
+
+    @keyframes tractionFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .traction-logo-box {
+      height: 106px;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 0 0.5rem;
     }
 
-    @media (min-width: 640px) {
-      .logo-marquee { padding: 3.25rem 0 3rem; }
-      .logo-marquee-item { --logo-scale: 1; width: 250px; margin-right: 3.75rem; }
-      .logo-marquee-logo { height: 108px; }
-    }
-
-    /* Logo sizes are set per file (--lw, --lh) so each one covers about the same area */
     .traction-raw-img {
-      display: block;
-      width: calc(var(--lw) * var(--logo-scale));
-      height: calc(var(--lh) * var(--logo-scale));
-      max-width: none;
+      max-height: 86px;
+      max-width: 235px;
+      width: auto;
+      height: auto;
       object-fit: contain;
-      user-select: none;
-      -webkit-user-drag: none;
+      display: block;
       transition: filter 0.45s ease;
+    }
+
+    .traction-raw-img.logo-square {
+      max-height: 100px;
     }
 
     /* Dark-Mode Visibility Adaptation for Transparent Raster Files */
@@ -430,13 +449,43 @@
       filter: url(#dark-ink-to-white);
     }
 
-    .logo-marquee-caption {
-      margin: 1rem 0 0;
-      max-width: 228px;
-      font-size: 0.8rem;
+    .traction-exact-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .traction-subscript {
+      margin-top: 1.25rem;
+      max-width: 245px;
+      font-size: 0.78rem;
       line-height: 1.42;
       letter-spacing: -0.005em;
       color: var(--text-muted);
+      transition: color 0.45s ease, opacity 0.45s ease;
+    }
+
+    .traction-item[data-active="true"] .traction-subscript {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .traction-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: var(--text-muted);
+      opacity: 0.25;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .traction-dot[data-active="true"] {
+      width: 20px;
+      background-color: var(--brand-indigo);
+      opacity: 1;
     }
 
     /* =========================================================================
@@ -513,8 +562,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .scrub-word { opacity: 1 !important; }
-      .logo-marquee-viewport { overflow-x: auto; }
-      .logo-marquee-track.is-running { animation: none !important; }
+      .traction-float-inner { animation: none !important; }
       .js [data-reveal] { opacity: 1; transform: none; transition: none; }
     }
 

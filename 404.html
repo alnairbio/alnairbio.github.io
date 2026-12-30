@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page not found | Alnair Bio</title>
   <meta name="description" content="This page does not exist on alnairbio.com." />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#F8FAFC" />
+  <meta name="theme-color" content="#070B14" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/assets/site.css" />
+  <!-- Sets the theme before the page paints (dark by default, choice remembered) -->
+  <script src="/assets/theme.js"></script>
+
+  <link rel="stylesheet" href="/assets/site.css?v=20261230" />
 </head>
 <body class="selection:bg-indigo-500/15">
 
@@ -58,19 +61,24 @@
           id="theme-btn"
           type="button"
           onclick="toggleTheme()"
-          class="px-3 py-1.5 rounded-full hairline-border text-muted-ink transition-colors cursor-pointer"
-          aria-label="Switch color theme"
+          class="theme-toggle"
+          aria-label="Switch to light mode"
+          aria-pressed="true"
         >
-          [ <span id="theme-text">LIGHT / DARK</span> ]
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.35 5.35l1.63 1.63M17.02 17.02l1.63 1.63M5.35 18.65l1.63-1.63M17.02 6.98l1.63-1.63" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.2 14.4A8.4 8.4 0 0 1 9.6 3.8a8.4 8.4 0 1 0 10.6 10.6Z" />
+          </svg>
         </button>
       </div>
     </div>
   </header>
   <main class="max-w-6xl mx-auto px-6 sm:px-10">
     <section class="min-h-[78vh] pt-32 flex flex-col justify-center">
-      <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-6">
-        <span class="text-indigo-brand">404</span> / PAGE NOT FOUND
-      </div>
+      <div class="eyebrow mb-6"><span class="eyebrow-num">404</span><span class="eyebrow-sep">/</span><span>PAGE NOT FOUND</span></div>
       <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-normal tracking-[-0.03em] leading-[1.15] max-w-3xl">
         This page is not <span style="color: var(--brand-violet)">here.</span>
       </h1>
@@ -95,19 +103,6 @@
   </main>
 
   <script>
-    let isDarkTheme = false;
-    function toggleTheme() {
-      isDarkTheme = !isDarkTheme;
-      const root = document.documentElement;
-      const label = document.getElementById('theme-text');
-      if (isDarkTheme) {
-        root.setAttribute('data-theme', 'dark');
-        label.textContent = 'DARK / LIGHT';
-      } else {
-        root.removeAttribute('data-theme');
-        label.textContent = 'LIGHT / DARK';
-      }
-    }
     const yearEl = document.getElementById('footer-year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   </script>

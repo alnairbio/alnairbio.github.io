@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alnair Bio | The Reprogrammable Nanocarrier</title>
   <meta name="description" content="Alnair Bio is building a programmable nanocarrier that gives drug candidates predictable biodistribution. The physical bridge for AI in oncology." />
   <link rel="canonical" href="https://www.alnairbio.com/" />
-  <meta name="theme-color" content="#F8FAFC" />
+  <meta name="theme-color" content="#070B14" />
 
   <!-- Social preview -->
   <meta property="og:type" content="website" />
@@ -27,7 +27,10 @@
   <!-- Three.js r128 (served from this site) -->
   <script src="assets/vendor/three.min.js"></script>
 
-  <link rel="stylesheet" href="assets/site.css" />
+  <!-- Sets the theme before the page paints (dark by default, choice remembered) -->
+  <script src="assets/theme.js"></script>
+
+  <link rel="stylesheet" href="assets/site.css?v=20261230" />
 
 </head>
 <body class="selection:bg-indigo-500/15">
@@ -118,10 +121,17 @@
           id="theme-btn"
           type="button"
           onclick="toggleTheme()"
-          class="px-3 py-1.5 rounded-full hairline-border text-muted-ink hover:text-indigo-brand transition-colors cursor-pointer"
-          aria-label="Switch color theme"
+          class="theme-toggle"
+          aria-label="Switch to light mode"
+          aria-pressed="true"
         >
-          [ <span id="theme-text">LIGHT / DARK</span> ]
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.35 5.35l1.63 1.63M17.02 17.02l1.63 1.63M5.35 18.65l1.63-1.63M17.02 6.98l1.63-1.63" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.2 14.4A8.4 8.4 0 0 1 9.6 3.8a8.4 8.4 0 1 0 10.6 10.6Z" />
+          </svg>
         </button>
       </div>
     </div>
@@ -145,9 +155,7 @@
     <section class="min-h-screen pt-24 pb-10 flex flex-col justify-between">
       <!-- Centered Upper-Half Editorial Block -->
       <div class="pt-3 sm:pt-6 max-w-4xl mx-auto text-center flex flex-col items-center">
-        <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-5">
-          <span class="text-indigo-brand">00</span> / ALNAIR BIO
-        </div>
+        <div class="eyebrow eyebrow-plain mb-5"><span class="eyebrow-num">00</span><span class="eyebrow-sep">/</span><span>ALNAIR BIO</span></div>
 
         <h1 class="text-2xl sm:text-5xl lg:text-[3.35rem] font-medium tracking-[-0.035em] leading-[1.1]">
           A programmable nanocarrier providing <span class="alnair-gradient-text whitespace-nowrap">predictable biodistribution</span> <span class="whitespace-nowrap">for drug candidates.</span>
@@ -170,11 +178,9 @@
     <!-- ===================================================================
          01 / THE PROBLEM (TEXT WRAPS AROUND SHRINKING NANOCARRIER)
          =================================================================== -->
-    <section class="min-h-[76vh] py-28 sm:py-36 hairline-t flex items-center">
+    <section class="story-section min-h-[66vh] py-20 sm:py-24 hairline-t flex items-center" data-story="0.20">
       <div class="w-full">
-        <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-6">
-          <span class="text-indigo-brand">01</span> / THE PROBLEM
-        </div>
+        <div class="eyebrow mb-6"><span class="eyebrow-num">01</span><span class="eyebrow-sep">/</span><span>THE PROBLEM</span></div>
 
         <div class="w-full wrap-prose-zone" data-carrier-wrap>
           <div class="carrier-shape-spacer" aria-hidden="true"></div>
@@ -189,11 +195,9 @@
     <!-- ===================================================================
          02 / THE BLIND SPOT (AI STRUCTURE VS. IN VIVO DELIVERY)
          =================================================================== -->
-    <section class="min-h-[78vh] py-28 sm:py-36 hairline-t flex items-center">
+    <section class="story-section min-h-[66vh] py-20 sm:py-24 hairline-t flex items-center" data-story="0.42">
       <div class="w-full">
-        <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-6">
-          <span class="text-indigo-brand">02</span> / THE BLIND SPOT
-        </div>
+        <div class="eyebrow mb-6"><span class="eyebrow-num">02</span><span class="eyebrow-sep">/</span><span>THE BLIND SPOT</span></div>
 
         <div class="w-full wrap-prose-zone" data-carrier-wrap>
           <div class="carrier-shape-spacer" aria-hidden="true"></div>
@@ -208,11 +212,9 @@
     <!-- ===================================================================
          03 / THE UNLOCK (METABOLIC SENSING -> PORE CAP LOOSENING)
          =================================================================== -->
-    <section class="min-h-[78vh] py-28 sm:py-36 hairline-t flex items-center">
+    <section class="story-section min-h-[66vh] py-20 sm:py-24 hairline-t flex items-center" data-story="0.64">
       <div class="w-full">
-        <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-6">
-          <span class="text-indigo-brand">03</span> / THE UNLOCK
-        </div>
+        <div class="eyebrow mb-6"><span class="eyebrow-num">03</span><span class="eyebrow-sep">/</span><span>THE UNLOCK</span></div>
 
         <div class="w-full wrap-prose-zone" data-carrier-wrap>
           <div class="carrier-shape-spacer" aria-hidden="true"></div>
@@ -227,11 +229,9 @@
     <!-- ===================================================================
          04 / THE PLATFORM (PREDICTABLE PK ENVELOPE ACROSS SOLID CANCERS)
          =================================================================== -->
-    <section class="min-h-[80vh] py-28 sm:py-36 hairline-t flex items-center">
+    <section class="story-section min-h-[70vh] py-20 sm:py-24 hairline-t flex items-center" data-story="0.86">
       <div class="w-full">
-        <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink mb-6">
-          <span class="text-indigo-brand">04</span> / THE PLATFORM
-        </div>
+        <div class="eyebrow mb-6"><span class="eyebrow-num">04</span><span class="eyebrow-sep">/</span><span>THE PLATFORM</span></div>
 
         <div class="w-full wrap-prose-zone" data-carrier-wrap>
           <div class="carrier-shape-spacer" aria-hidden="true"></div>
@@ -344,209 +344,115 @@
     </section>
 
     <!-- ===================================================================
-         05 / TRACTION (FLOATING LOGO CAROUSEL — STARTS WITH CRI CENTERED)
+         05 / TRACTION (FULL-WIDTH CONTINUOUS LOGO MARQUEE)
+         The script below copies the nine items once so the loop has no seam.
          =================================================================== -->
-    <section id="traction-section" class="min-h-[78vh] py-28 sm:py-36 hairline-t flex items-center">
-      <div class="w-full">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
-          <div class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-muted-ink">
-            <span class="text-indigo-brand">05</span> / TRACTION
-          </div>
+    <section id="traction-section" class="py-16 sm:py-24 hairline-t" data-story="1">
+      <div class="eyebrow mb-10 sm:mb-12"><span class="eyebrow-num">05</span><span class="eyebrow-sep">/</span><span>TRACTION</span></div>
 
-          <!-- Minimal Swiss Carousel Controls -->
-          <div class="flex items-center gap-3 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-muted-ink">
-            <button
-              type="button"
-              id="traction-prev"
-              class="px-2.5 py-1 rounded-full hairline-border hover:text-indigo-brand transition-colors cursor-pointer"
-              aria-label="Previous recognition"
-            >
-              &larr;
-            </button>
-            <span id="traction-counter" class="w-16 text-center tabular-nums opacity-75 whitespace-nowrap">01 / 09</span>
-            <button
-              type="button"
-              id="traction-next"
-              class="px-2.5 py-1 rounded-full hairline-border hover:text-indigo-brand transition-colors cursor-pointer"
-              aria-label="Next recognition"
-            >
-              &rarr;
-            </button>
-          </div>
+      <div class="logo-marquee" role="region" aria-label="Alnair Bio traction and recognition">
+        <div class="logo-marquee-viewport">
+          <ul id="logo-marquee-track" class="logo-marquee-track">
+            <li class="logo-marquee-item">
+              <div class="logo-marquee-logo">
+                <img src="assets/logos/cri.png" alt="Cancer Research Institute" class="traction-raw-img" width="177" height="61" style="--lw: 177px; --lh: 61px" data-dark-filter="dark-ink-lift" data-key-black="true" />
+              </div>
+              <p class="logo-marquee-caption">Tech Innovation Award by CRI</p>
+            </li>
+            <li class="logo-marquee-item">
+              <div class="logo-marquee-logo">
+                <img src="assets/logos/polsky.png" alt="Polsky Center for Entrepreneurship and Innovation" class="traction-raw-img" width="103" height="105" style="--lw: 103px; --lh: 105px" data-dark-filter="dark-ink-lift" />
+              </div>
+              <p class="logo-marquee-caption">George Shultz Innovation Fund Winner</p>
+            </li>
+            <li class="logo-marquee-item">
+              <div class="logo-marquee-logo">
+                <img src="assets/logos/uchicago.png" alt="The University of Chicago" class="traction-raw-img" width="216" height="47" style="--lw: 216px; --lh: 47px" data-dark-filter="uchicago-lift" />
+              </div>
+              <p class="logo-marquee-caption">Duckworth Family Commercial Promise Cancer Research Award</p>
+            </li>
+            <li class="logo-marquee-item">
+              <div class="logo-marquee-logo">
+                <img src="assets/logos/cell-press.png" alt="Cell Press" class="traction-raw-img" width="103" height="105" style="--lw: 103px; --lh: 105px" data-dark-filter="cell-bright" />
+              </div>
+              <p class="logo-marquee-caption">Published in Cell Press</p>
+            </li>
+            <li class="logo-marquee-item">
+              <div class="logo-marquee-logo">
+                <img src="assets/logos/uspto.webp" alt="United States Patent and Trademark Office" class="traction-raw-img" width="148" height="73" style="--lw: 148px; --lh: 73px" data-dark-filter="dark-ink-lift" />
+              </div>
+              <p class="logo-marquee-caption">Patented</p>
+            </li>
+            <li class="logo-marquee-item">
+              <div class="logo-marquee-logo">
+                <img src="assets/logos/portal-innovations.webp" alt="Portal Innovations" class="traction-raw-img" width="191" height="57" style="--lw: 191px; --lh: 57px" data-dark-filter="invert-mono" />
+              </div>
+              <p class="logo-marquee-caption">Investment</p>
+            </li>
+            <li class="logo-marquee-item">
+              <div class="logo-marquee-logo">
+                <img src="assets/logos/gaingels.png" alt="Gaingels" class="traction-raw-img" width="111" height="97" style="--lw: 111px; --lh: 97px" data-dark-filter="dark-ink-lift" data-key-black="true" />
+              </div>
+              <p class="logo-marquee-caption">Investment</p>
+            </li>
+            <li class="logo-marquee-item">
+              <div class="logo-marquee-logo">
+                <img src="assets/logos/il-dceo.png" alt="Illinois Department of Commerce and Economic Opportunity" class="traction-raw-img" width="189" height="57" style="--lw: 189px; --lh: 57px" data-dark-filter="dark-ink-lift" />
+              </div>
+              <p class="logo-marquee-caption">Investment</p>
+            </li>
+            <li class="logo-marquee-item">
+              <div class="logo-marquee-logo">
+                <img src="assets/logos/nvc.png" alt="Edward L. Kaplan '71 New Venture Challenge" class="traction-raw-img" width="122" height="88" style="--lw: 122px; --lh: 88px" data-dark-filter="dark-ink-lift" />
+              </div>
+              <p class="logo-marquee-caption">New Venture Challenge Winner</p>
+            </li>
+          </ul>
         </div>
-
-        <!-- Floating Endless Carousel Stage (CRI Centered at Index 0) -->
-        <div id="traction-stage" class="traction-stage-mask" role="region" aria-label="Alnair Bio Traction and Recognition Carousel">
-
-          <!-- 0: CRI — Cancer Research Institute (Starts Centered in Middle) -->
-          <div class="traction-item" data-index="0">
-            <div class="traction-float-inner">
-              <div class="traction-logo-box">
-                <img
-                  src="assets/logos/cri.png"
-                  alt="Cancer Research Institute"
-                  class="traction-raw-img"
-                  data-dark-filter="dark-ink-lift"
-                  data-key-black="true"
-                />
-              </div>
-              <p class="traction-subscript">Tech Innovation Award by CRI</p>
-            </div>
-          </div>
-
-          <!-- 1: Polsky Center for Entrepreneurship and Innovation -->
-          <div class="traction-item" data-index="1">
-            <div class="traction-float-inner">
-              <div class="traction-logo-box">
-                <img
-                  src="assets/logos/polsky.png"
-                  alt="Polsky Center for Entrepreneurship and Innovation"
-                  class="traction-raw-img logo-square"
-                  data-dark-filter="dark-ink-lift"
-                />
-              </div>
-              <p class="traction-subscript">George Shultz Innovation Fund Winner</p>
-            </div>
-          </div>
-
-          <!-- 2: The University of Chicago -->
-          <div class="traction-item" data-index="2">
-            <div class="traction-float-inner">
-              <div class="traction-logo-box">
-                <img
-                  src="assets/logos/uchicago.png"
-                  alt="The University of Chicago"
-                  class="traction-raw-img"
-                  data-dark-filter="uchicago-lift"
-                />
-              </div>
-              <p class="traction-subscript">Duckworth Family Commercial Promise Cancer Research Award</p>
-            </div>
-          </div>
-
-          <!-- 3: Cell Press -->
-          <div class="traction-item" data-index="3">
-            <div class="traction-float-inner">
-              <div class="traction-logo-box">
-                <img
-                  src="assets/logos/cell-press.png"
-                  alt="Cell Press"
-                  class="traction-raw-img"
-                  data-dark-filter="cell-bright"
-                />
-              </div>
-              <p class="traction-subscript">Published in Cell Press</p>
-            </div>
-          </div>
-
-          <!-- 4: USPTO -->
-          <div class="traction-item" data-index="4">
-            <div class="traction-float-inner">
-              <div class="traction-logo-box">
-                <img
-                  src="assets/logos/uspto.webp"
-                  alt="United States Patent and Trademark Office"
-                  class="traction-raw-img"
-                  data-dark-filter="dark-ink-lift"
-                />
-              </div>
-              <p class="traction-subscript">Patented</p>
-            </div>
-          </div>
-
-          <!-- 5: Portal Innovations -->
-          <div class="traction-item" data-index="5">
-            <div class="traction-float-inner">
-              <div class="traction-logo-box">
-                <img
-                  src="assets/logos/portal-innovations.webp"
-                  alt="Portal Innovations"
-                  class="traction-raw-img"
-                  data-dark-filter="invert-mono"
-                />
-              </div>
-              <p class="traction-subscript">Investment</p>
-            </div>
-          </div>
-
-          <!-- 6: Gaingels -->
-          <div class="traction-item" data-index="6">
-            <div class="traction-float-inner">
-              <div class="traction-logo-box">
-                <img
-                  src="assets/logos/gaingels.png"
-                  alt="Gaingels"
-                  class="traction-raw-img logo-square"
-                  data-dark-filter="dark-ink-lift"
-                  data-key-black="true"
-                />
-              </div>
-              <p class="traction-subscript">Investment</p>
-            </div>
-          </div>
-
-          <!-- 7: Illinois Department of Commerce & Economic Opportunity (DCEO) -->
-          <div class="traction-item" data-index="7">
-            <div class="traction-float-inner">
-              <div class="traction-logo-box">
-                <img
-                  src="assets/logos/il-dceo.png"
-                  alt="Illinois Department of Commerce and Economic Opportunity"
-                  class="traction-raw-img"
-                  data-dark-filter="dark-ink-lift"
-                />
-              </div>
-              <p class="traction-subscript">Investment</p>
-            </div>
-          </div>
-
-          <!-- 8: NVC — Edward L. Kaplan, '71 New Venture Challenge -->
-          <div class="traction-item" data-index="8">
-            <div class="traction-float-inner">
-              <div class="traction-logo-box">
-                <img
-                  src="assets/logos/nvc.png"
-                  alt="Edward L. Kaplan '71 New Venture Challenge"
-                  class="traction-raw-img"
-                  data-dark-filter="dark-ink-lift"
-                />
-              </div>
-              <p class="traction-subscript">New Venture Challenge Winner</p>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Subtle Center Alignment Dots -->
-        <div id="traction-dots" class="mt-6 flex items-center justify-center gap-2" aria-hidden="true"></div>
       </div>
     </section>
 
     <!-- ===================================================================
-         QUIET BASELINE FOOTER
+         06 / CONTACT AND BASELINE FOOTER
          =================================================================== -->
-    <footer class="py-10 hairline-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-muted-ink mb-12 md:mb-0">
-      <span>&copy; <span id="footer-year">2026</span> ALNAIR BIO</span>
+    <footer id="contact" class="hairline-t mb-12 md:mb-0">
+      <!-- Contact -->
+      <div class="pt-16 sm:pt-20 pb-12 sm:pb-16 md:max-w-[58%]">
+        <div class="eyebrow mb-5"><span class="eyebrow-num">06</span><span class="eyebrow-sep">/</span><span>CONTACT</span></div>
 
-      <div class="flex flex-wrap items-center gap-5">
-        <span id="copy-toast" class="text-indigo-brand opacity-0 transition-opacity duration-300">
-          COPIED
-        </span>
-        <a
-          href="mailto:ask@alnairbio.com"
-          onclick="copyPartnerEmail(event)"
-          class="minimal-link hover:text-indigo-brand transition-colors"
-        >
-          <span>ask@alnairbio.com</span>
-          <span>&nearr;</span>
-        </a>
-        <a
-          href="policy/"
-          class="minimal-link hover:text-indigo-brand transition-colors"
-        >
-          <span>Policy</span>
-        </a>
-        <span>CHICAGO, IL</span>
+        <h2 class="text-3xl sm:text-5xl font-normal tracking-[-0.03em] leading-[1.12]" data-reveal>
+          Let&rsquo;s work <span class="alnair-gradient-text">together.</span>
+        </h2>
+
+        <p class="mt-4 text-base sm:text-lg text-muted-ink leading-[1.5] max-w-md" data-reveal>
+          For investors, research collaborators and pharmaceutical partners.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4" data-reveal>
+          <a class="cta-button" href="mailto:ask@alnairbio.com">
+            <span>Get in touch</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <button type="button" class="cta-email" onclick="copyPartnerEmail(event, 'cta-copy-toast')" aria-label="Copy the address ask@alnairbio.com">
+            <span>ask@alnairbio.com</span>
+            <span id="cta-copy-toast" class="cta-email-hint" data-idle="COPY" data-done="COPIED">COPY</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Baseline -->
+      <div class="py-8 hairline-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-muted-ink">
+        <span>&copy; <span id="footer-year">2026</span> ALNAIR BIO</span>
+
+        <div class="flex flex-wrap items-center gap-5">
+          <a
+            href="policy/"
+            class="minimal-link hover:text-indigo-brand transition-colors"
+          >
+            <span>Policy</span>
+          </a>
+          <span>CHICAGO, IL</span>
+        </div>
       </div>
     </footer>
 
@@ -559,7 +465,9 @@
     /* =========================================================================
        1. THEME TOGGLE, PAYLOAD SELECTOR & CLIPBOARD CTA
        ========================================================================= */
-    let isDarkTheme = false;
+    // The theme itself is set by assets/theme.js (dark by default, choice remembered)
+    let isDarkTheme = document.documentElement.getAttribute('data-theme') !== 'light';
+    window.alnairDarkTarget = isDarkTheme ? 1.0 : 0.0;
     window.activePayloadHex = '#EAB308'; // Default: Platinum Agents (yellow)
     window.targetPayloadThreeColor = typeof THREE !== 'undefined' ? new THREE.Color('#EAB308') : null;
     window.payloadSwitchPulse = 0.0;
@@ -595,29 +503,12 @@
       }
     }
 
-    function toggleTheme() {
-      isDarkTheme = !isDarkTheme;
-      const root = document.documentElement;
-      const label = document.getElementById('theme-text');
-
-      if (isDarkTheme) {
-        root.setAttribute('data-theme', 'dark');
-        label.textContent = 'DARK / LIGHT';
-      } else {
-        root.removeAttribute('data-theme');
-        label.textContent = 'LIGHT / DARK';
-      }
-
+    // Keeps the partner logos and the 3D carrier in step with the theme
+    window.addEventListener('alnair:themechange', (e) => {
+      isDarkTheme = e.detail.theme === 'dark';
+      window.alnairDarkTarget = isDarkTheme ? 1.0 : 0.0;
       syncRasterLogosForTheme();
-
-      if (window.alnairUniforms) {
-        const val = isDarkTheme ? 1.0 : 0.0;
-        window.alnairUniforms.shell.uDarkMode.value = val;
-        window.alnairUniforms.caps.uDarkMode.value = val;
-        window.alnairUniforms.payload.uDarkMode.value = val;
-        window.alnairUniforms.enzymes.uDarkMode.value = val;
-      }
-    }
+    });
 
     /* =========================================================================
        1B. DARK-MODE RASTER PIXEL ADAPTER FOR PARTNER LOGOS
@@ -711,7 +602,7 @@
       });
     }
 
-    function copyPartnerEmail(e) {
+    function copyPartnerEmail(e, toastId) {
       const helper = document.getElementById('clipboard-helper');
       if (!helper) return;
       helper.value = 'ask@alnairbio.com';
@@ -719,8 +610,17 @@
       helper.setSelectionRange(0, 99999);
       try {
         document.execCommand('copy');
-        const toast = document.getElementById('copy-toast');
-        if (toast) {
+        const toast = document.getElementById(toastId || 'copy-toast');
+        if (!toast) return;
+        if (toast.dataset.done) {
+          // Closing section: the hint next to the address reads COPIED for a moment
+          toast.textContent = toast.dataset.done;
+          toast.classList.add('is-done');
+          setTimeout(() => {
+            toast.textContent = toast.dataset.idle;
+            toast.classList.remove('is-done');
+          }, 2200);
+        } else {
           toast.style.opacity = '1';
           setTimeout(() => { toast.style.opacity = '0'; }, 2200);
         }
@@ -791,8 +691,8 @@
       for (let b = 0; b < scrubTargets.length; b++) {
         const block = scrubTargets[b];
         const rect = block.el.getBoundingClientRect();
-        const start = vh * 0.88;
-        const end = vh * 0.42;
+        const start = vh * 0.86;
+        const end = vh * 0.46;
         const spanRange = Math.max(start - end, 1);
         const progress = Math.min(Math.max((start - rect.top) / spanRange, 0), 1);
 
@@ -1002,7 +902,7 @@
         uVelocity: { value: 0 },
         uPixelRatio: { value: dpr },
         uGroupScale: { value: 1.0 },
-        uDarkMode: { value: 0.0 }
+        uDarkMode: { value: window.alnairDarkTarget }
       };
 
       const shellMat = new THREE.ShaderMaterial({
@@ -1094,7 +994,7 @@
         uVelocity: { value: 0 },
         uPixelRatio: { value: dpr },
         uGroupScale: { value: 1.0 },
-        uDarkMode: { value: 0.0 }
+        uDarkMode: { value: window.alnairDarkTarget }
       };
 
       const capMat = new THREE.ShaderMaterial({
@@ -1225,7 +1125,7 @@
         uVelocity: { value: 0 },
         uPixelRatio: { value: dpr },
         uGroupScale: { value: 1.0 },
-        uDarkMode: { value: 0.0 },
+        uDarkMode: { value: window.alnairDarkTarget },
         uPayloadColor: { value: new THREE.Color('#EAB308') },
         uSwitchPulse: { value: 0.0 }
       };
@@ -1327,7 +1227,7 @@
         uScroll: { value: 0 },
         uPixelRatio: { value: dpr },
         uGroupScale: { value: 1.0 },
-        uDarkMode: { value: 0.0 }
+        uDarkMode: { value: window.alnairDarkTarget }
       };
 
       const enzymeMat = new THREE.ShaderMaterial({
@@ -1389,11 +1289,39 @@
       let targetHeroMorph = 0;
       let smoothHeroMorph = 0;
 
+      // Each statement carries the carrier state it should show when it is centred
+      // on screen (data-story).  The state is interpolated between those points, so
+      // adding or resizing sections never pulls the animation out of step with the text.
+      const storySections = Array.from(document.querySelectorAll('[data-story]'));
+
+      function computeStoryProgress() {
+        const y = window.scrollY;
+        const vh = window.innerHeight;
+        let prevY = 0;
+        let prevN = 0;
+        for (let i = 0; i < storySections.length; i++) {
+          const el = storySections[i];
+          const rect = el.getBoundingClientRect();
+          const centredAt = Math.max(rect.top + y + rect.height * 0.5 - vh * 0.5, prevY + 1);
+          const n = parseFloat(el.getAttribute('data-story')) || 0;
+          if (y <= centredAt) {
+            return prevN + (n - prevN) * ((y - prevY) / (centredAt - prevY));
+          }
+          prevY = centredAt;
+          prevN = n;
+        }
+        return 1;
+      }
+
       function computeScrollMetrics() {
-        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-        targetScrollNorm = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-        // Morph from BlueYard lower-half horizon dome (0) -> compact side sphere (1) over first ~88vh of scroll
-        targetHeroMorph = Math.min(Math.max(window.scrollY / Math.max(window.innerHeight * 0.88, 1), 0), 1);
+        if (storySections.length) {
+          targetScrollNorm = Math.min(Math.max(computeStoryProgress(), 0), 1);
+        } else {
+          const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+          targetScrollNorm = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+        }
+        // Morph from BlueYard lower-half horizon dome (0) -> compact side sphere (1) over first ~80vh of scroll
+        targetHeroMorph = Math.min(Math.max(window.scrollY / Math.max(window.innerHeight * 0.80, 1), 0), 1);
       }
 
       function computeDesiredTransform(heroMorph, scrollNorm) {
@@ -1466,6 +1394,7 @@
       const projCenter = new THREE.Vector3();
       const projEdge = new THREE.Vector3();
 
+      const closingSection = document.getElementById('contact');
       const clock = new THREE.Clock();
 
       function animate() {
@@ -1501,6 +1430,11 @@
         rootGroup.rotation.x = -pointer.y * 0.26 + Math.sin(elapsed * 0.22) * 0.06;
 
         // 4. Update GPU Shader Uniforms (including proportional point scaling for hero dome)
+        const darkNow = shellUniforms.uDarkMode.value + (window.alnairDarkTarget - shellUniforms.uDarkMode.value) * 0.08;
+        shellUniforms.uDarkMode.value = darkNow;
+        capUniforms.uDarkMode.value = darkNow;
+        payloadUniforms.uDarkMode.value = darkNow;
+        enzymeUniforms.uDarkMode.value = darkNow;
         shellUniforms.uTime.value = elapsed;
         shellUniforms.uMouse.value.set(pointer.x, pointer.y);
         shellUniforms.uVelocity.value = pointer.velocity;
@@ -1547,6 +1481,13 @@
         updateScrubbedTypography();
         updateTelemetryUI(smoothScrollNorm);
 
+        // On narrow screens the carrier sits behind the text, so it dims as the closing section arrives
+        if (closingSection) {
+          const closingTop = closingSection.getBoundingClientRect().top;
+          const finale = vw < 768 ? Math.min(Math.max((vh * 0.9 - closingTop) / (vh * 0.5), 0), 1) : 0;
+          canvas.style.opacity = (1 - finale * 0.45).toFixed(3);
+        }
+
         renderer.render(scene, camera);
       }
 
@@ -1554,11 +1495,23 @@
     }
 
     /* =========================================================================
-       6. FLOATING TRACTION CAROUSEL (STARTS WITH CRI CENTERED AT INDEX 0)
+       6. TRACTION LOGO MARQUEE (FULL WIDTH, CONTINUOUS, SEAMLESS)
        ========================================================================= */
-    function initTractionCarousel() {
+    function initLogoMarquee() {
+      const track = document.getElementById('logo-marquee-track');
+      if (!track) return;
 
-      document.querySelectorAll('.traction-raw-img').forEach((imgEl) => {
+      // A second copy of the nine items follows the first.  The track then slides
+      // left by exactly half its width, which is where the copy starts, so the
+      // loop has no visible seam.
+      const originals = Array.from(track.children);
+      originals.forEach((item) => {
+        const copy = item.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        track.appendChild(copy);
+      });
+
+      track.querySelectorAll('.traction-raw-img').forEach((imgEl) => {
         if (imgEl.complete && imgEl.naturalWidth > 0) {
           prepareRasterLogoVariants(imgEl);
         } else {
@@ -1566,154 +1519,37 @@
         }
       });
 
-      const stage = document.getElementById('traction-stage');
-      const items = Array.from(document.querySelectorAll('.traction-item'));
-      const dotsContainer = document.getElementById('traction-dots');
-      const counterEl = document.getElementById('traction-counter');
-      const prevBtn = document.getElementById('traction-prev');
-      const nextBtn = document.getElementById('traction-next');
-      const sectionEl = document.getElementById('traction-section');
+      if (prefersReducedMotion) return; // stays still and can be scrolled sideways
 
-      if (!stage || items.length === 0) return;
-
-      const total = items.length;
-      let activeIndex = 0; // Index 0 = CRI centered in the middle on load
-      let isHovered = false;
-      let inViewport = false;
-      let autoTimer = null;
-
-      // Build indicator pills
-      const dots = items.map((_, idx) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'traction-dot';
-        dot.setAttribute('aria-label', `Focus traction item ${idx + 1}`);
-        dot.addEventListener('click', () => {
-          goTo(idx);
-          restartAutoCycle();
-        });
-        dotsContainer.appendChild(dot);
-        return dot;
-      });
-
-      function getCircularOffset(index, current) {
-        let diff = index - current;
-        const half = Math.floor(total / 2);
-        if (diff > half) diff -= total;
-        if (diff < -half) diff += total;
-        return diff;
+      function setSpeed() {
+        const loopWidth = track.scrollWidth / 2;
+        const pxPerSecond = window.innerWidth < 640 ? 38 : 52;
+        track.style.setProperty('--marquee-duration', (loopWidth / pxPerSecond).toFixed(1) + 's');
       }
 
-      function renderCarousel() {
-        const vw = window.innerWidth;
-        const stepPx = vw < 640 ? 225 : vw < 1024 ? 265 : 305;
+      setSpeed();
+      window.addEventListener('resize', setSpeed);
+      track.classList.add('is-running');
+    }
 
-        items.forEach((item, idx) => {
-          const offset = getCircularOffset(idx, activeIndex);
-          const absOff = Math.abs(offset);
-
-          let tx = offset * stepPx;
-          // Gently compress outer ring items for subtle spatial depth
-          if (absOff === 2) tx = offset * (stepPx * 0.91);
-          if (absOff >= 3) tx = offset * (stepPx * 0.82);
-
-          const scale = offset === 0 ? 1.08 : absOff === 1 ? 0.86 : absOff === 2 ? 0.72 : 0.58;
-          const opacity = offset === 0 ? 1.0 : absOff === 1 ? 0.58 : absOff === 2 ? (vw < 640 ? 0.0 : 0.28) : 0.0;
-          const grayscale = offset === 0 ? 0 : absOff === 1 ? 12 : 30;
-
-          item.style.transform = `translate(calc(-50% + ${tx.toFixed(1)}px), -50%) scale(${scale})`;
-          item.style.opacity = opacity.toFixed(2);
-          item.style.filter = `grayscale(${grayscale}%)`;
-          item.style.zIndex = String(20 - absOff);
-          item.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
-          item.setAttribute('data-active', offset === 0 ? 'true' : 'false');
-        });
-
-        dots.forEach((dot, idx) => {
-          dot.setAttribute('data-active', idx === activeIndex ? 'true' : 'false');
-        });
-
-        if (counterEl) {
-          const num = activeIndex + 1;
-          counterEl.textContent = `0${num} / 0${total}`;
-        }
+    /* =========================================================================
+       6B. CLOSING SECTION REVEAL
+       ========================================================================= */
+    function initReveals() {
+      const targets = document.querySelectorAll('[data-reveal]');
+      if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+        targets.forEach((el) => el.classList.add('is-in'));
+        return;
       }
-
-      function goTo(newIndex) {
-        activeIndex = ((newIndex % total) + total) % total;
-        renderCarousel();
-      }
-
-      // Click any flanking floating logo to glide it into the center spotlight
-      items.forEach((item, idx) => {
-        item.addEventListener('click', () => {
-          if (idx !== activeIndex) {
-            goTo(idx);
-            restartAutoCycle();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
           }
         });
-      });
-
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          goTo(activeIndex - 1);
-          restartAutoCycle();
-        });
-      }
-
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          goTo(activeIndex + 1);
-          restartAutoCycle();
-        });
-      }
-
-      // Pointer / Touch Swipe Support
-      let dragStartX = null;
-      stage.addEventListener('pointerdown', (e) => {
-        dragStartX = e.clientX;
-      }, { passive: true });
-
-      stage.addEventListener('pointerup', (e) => {
-        if (dragStartX === null) return;
-        const deltaX = e.clientX - dragStartX;
-        dragStartX = null;
-        if (Math.abs(deltaX) > 36) {
-          goTo(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
-          restartAutoCycle();
-        }
-      }, { passive: true });
-
-      stage.addEventListener('mouseenter', () => { isHovered = true; });
-      stage.addEventListener('mouseleave', () => { isHovered = false; });
-
-      // Keep CRI centered until user actually scrolls 05 / TRACTION into view
-      function restartAutoCycle() {
-        if (autoTimer) clearInterval(autoTimer);
-        if (prefersReducedMotion) return;
-        autoTimer = setInterval(() => {
-          if (inViewport && !isHovered && !document.hidden) {
-            goTo(activeIndex + 1);
-          }
-        }, 4000);
-      }
-
-      if ('IntersectionObserver' in window && sectionEl) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            const wasInView = inViewport;
-            inViewport = entry.isIntersecting;
-            // Hold CRI centered for a full 4s interval when section first enters view
-            if (inViewport && !wasInView) {
-              restartAutoCycle();
-            }
-          });
-        }, { threshold: 0.35 });
-        observer.observe(sectionEl);
-      }
-
-      window.addEventListener('resize', renderCarousel);
-      renderCarousel();
+      }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+      targets.forEach((el) => observer.observe(el));
     }
 
     /* =========================================================================
@@ -1725,7 +1561,8 @@
       initScrubText('scrub-03');
       initScrubText('scrub-04');
       initWrapZones();
-      initTractionCarousel();
+      initLogoMarquee();
+      initReveals();
       initScrollDrivenNanocarrier();
       updateScrubbedTypography();
 
